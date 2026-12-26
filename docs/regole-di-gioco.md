@@ -34,6 +34,15 @@ Il giocatore vede il premio migliore tra le sue cartelle. L'app non sa se quel p
 
 Codice: `src/assets/prizes.ts`.
 
+## Codice cartella
+
+- È facoltativo: i premi si possono sempre assegnare senza.
+- Ha sette cifre, per esempio `48213-44`: cinque per la striscia, una per la cartella nella striscia (da 1 a 6) e una di controllo, che scopre gli errori di battitura.
+- La verifica confronta la cartella con i numeri **usciti**, non con quelli spuntati dal giocatore, e mostra il premio più alto valido in quel momento.
+- Le cartelle ricopiate a mano non hanno codice.
+
+Codice: `src/assets/card-codes.ts`.
+
 ## Scelte volute
 
 - Un clic spunta il numero, un doppio clic lo toglie. Da tastiera basta lo stesso tasto.

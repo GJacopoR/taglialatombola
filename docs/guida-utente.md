@@ -13,6 +13,7 @@ Per usare l'app senza connessione, apritela una prima volta quando siete collega
 - **Smorfia mode** legge e mostra il significato del numero.
 - Toccate un **premio** quando viene assegnato; toccatelo di nuovo per correggere.
 - **Fine partita** azzera numeri e premi.
+- La **lente** accanto a "Fine partita" controlla una vincita dal codice della cartella. È facoltativa.
 
 ## Sulla TV
 
@@ -36,6 +37,16 @@ Ogni foglio da sei cartelle contiene tutti i novanta numeri.
 - **Scegli numeri** serve a ricopiare le vostre: cinque numeri per riga.
 - **Carica cartelle** riprende quelle salvate con il dischetto.
 - Toccate un numero per spuntarlo, toccatelo due volte di seguito per toglierlo.
+
+## Controllare una vincita col codice (facoltativo)
+
+Serve quando c'è un dubbio, o quando si gioca in tanti.
+
+1. Il giocatore tocca il messaggio del premio, quello con il **#**, e legge il codice. Sulle cartelle di carta è scritto sul lato destro.
+2. Il tenitore tocca la lente e scrive le sette cifre.
+3. L'app mostra la cartella con i numeri usciti e il premio valido. Con un tocco si può anche assegnare.
+
+Per controllare un'altra cartella basta scrivere il codice nuovo. Mentre la finestra è aperta la chiamata automatica aspetta.
 
 ## Domande frequenti
 

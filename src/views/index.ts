@@ -1,4 +1,3 @@
-import panariello from "src/assets/images/panariello.webp";
 
 // The home page is part of the app, the others are separate files
 export const views = {
@@ -11,7 +10,6 @@ export const views = {
 
 const loadEverything = (): void => {
   Object.values(views).forEach((loadView) => loadView());
-  new Image().src = panariello;
 };
 
 // Pages and images are loaded right after the home page, so that then everything opens at once

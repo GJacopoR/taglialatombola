@@ -8,17 +8,49 @@
 
     .prizeMessage{
         align-self: center;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-sizing: border-box;
+        height: 2.4rem;
         background-color: burlywood;
         border: dashed 3px var(--brown-border);
         border-radius: 0.5rem;
         color: darkred;
         font-family: 'Sansita', sans-serif;
+        font-size: medium;
         font-weight: 800;
         letter-spacing: 1px;
-        line-height: 1.75rem;
         margin: 0;
         padding: 0 0.75rem;
-        text-wrap: nowrap;
+        white-space: nowrap;
+
+        .codeHint{
+            width: 1.3rem;
+            height: 1.3rem;
+            border-radius: 50%;
+            background-color: bisque;
+            font-size: small;
+            letter-spacing: 0;
+            line-height: 1.3rem;
+        }
+    }
+}
+
+// back and save buttons leave little space on small phones
+@media screen and (max-width: 420px) {
+    .prizeMessageContainer .prizeMessage{
+        gap: 0.35rem;
+        font-size: 0.95rem;
+        letter-spacing: 0;
+        padding: 0 0.5rem;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .prizeMessageContainer .prizeMessage{
+        font-size: 0.8rem;
+        padding: 0 0.25rem;
     }
 }
 

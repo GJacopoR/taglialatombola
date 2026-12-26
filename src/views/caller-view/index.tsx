@@ -41,6 +41,11 @@ function CallerView() {
     navigate("/tv");
   };
 
+  const handleVerifyClick = (): void => {
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    dispatch(modal.open("verify"));
+  };
+
   return (
     <CallerViewComponent
       areNumbersOver={areNumbersOver}
@@ -58,6 +63,7 @@ function CallerView() {
       onRestartClick={handleModalOpen}
       onSmorfiaSwitchClick={handleSmorfiaSwitch}
       onTvClick={handleTvClick}
+      onVerifyClick={handleVerifyClick}
     />
   );
 }

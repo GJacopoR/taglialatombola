@@ -92,6 +92,18 @@
             height: 10rem;
         }
 
+        // it stays on the side of the number, without taking space to the rest
+        .panarielloContainer{
+            position: relative;
+
+            .panariello{
+                position: absolute;
+                right: 74%;
+                bottom: -5%;
+                width: 46%;
+            }
+        }
+
         .lastExtractedContainer{
             display: flex;
             flex-direction: column;
@@ -134,10 +146,32 @@
                 width: fit-content;
             }
         
-            .restartButton{
+            .endGameContainer{
                 display: flex;
-                justify-content: space-evenly;
+                justify-content: center;
                 align-items: center;
+                width: 100%;
+
+                .restartButton{
+                    display: flex;
+                    justify-content: space-evenly;
+                    align-items: center;
+                    min-width: 0;
+                }
+
+                .verifyButton{
+                    flex-shrink: 0;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 3rem;
+                    padding: 0;
+                    border-radius: 50%;
+
+                    & svg{
+                        width: 1.6rem;
+                    }
+                }
             }
         }
     }

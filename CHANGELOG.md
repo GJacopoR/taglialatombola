@@ -1,5 +1,19 @@
 # Novità
 
+## 1.3.0
+
+### Aggiunto
+
+- **Codice cartella**, facoltativo: ogni cartella creata dall'app, anche stampata, ha un codice di sette cifre. Il tenitore lo scrive e l'app dice subito quale premio è valido, senza connessione.
+  - Il giocatore lo vede solo se tocca il messaggio del premio.
+  - Il tenitore lo usa solo se tocca la lente accanto a "Fine partita".
+  - Chi non lo usa gioca esattamente come prima.
+- **Panariello** accanto al numero, su telefono e TV: si scuote a ogni chiamata, insieme al numero e senza farlo aspettare. Resta fermo per chi ha chiesto meno animazioni al proprio dispositivo.
+
+### Da sapere
+
+- Le cartelle salvate prima di questa versione e quelle ricopiate a mano non hanno un codice: funzionano come sempre.
+
 ## 1.2.0
 
 ### Aggiunto

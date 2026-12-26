@@ -29,7 +29,16 @@ export const jaLanguage = {
         repeatButton: "繰り返す",
         previousNumbers: "前の番号",
         smorfiaMode: "スモルフィアモード",
-        tvMode: "テレビモード"
+        tvMode: "テレビモード",
+        verifyModal: {
+            assignButton: "{{PRIZE}}を割り当てる",
+            assignedMessage: "{{PRIZE}}は割り当て済みです。",
+            message: "カードを確認",
+            noPrizeMessage: "まだ賞はありません",
+            prizeMessage: "{{PRIZE}}、確認しました！",
+            submessage: "カードのコードを入力してください。任意です。コードがなくても賞を割り当てられます。",
+            wrongMessage: "コードが正しくありません。数字を確認してください。"
+        }
     },
     constructorView: {
         addButton: "カードを追加",
@@ -48,6 +57,8 @@ export const jaLanguage = {
     },
     playerView: {
         cardPrizeMessage: "カード{{CARD}}：{{PRIZE}}！",
+        codeButton: "コードを表示",
+        codeMessage: "コード {{CODE}}",
         prizeMessage: "{{PRIZE}}です！",
         saveButton: "カードを保存",
         saveModal: {

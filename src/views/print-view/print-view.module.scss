@@ -103,11 +103,34 @@
             }
         }
 
+        // the code stays on the side, for who wants to use it
         .card{
-            background-color: burlywood;
-            border: solid calc(var(--mm) * 0.6) var(--brown-border);
-            border-radius: calc(var(--mm) * 1.5);
-            overflow: hidden;
+            position: relative;
+
+            .numbers{
+                background-color: burlywood;
+                border: solid calc(var(--mm) * 0.6) var(--brown-border);
+                border-radius: calc(var(--mm) * 1.5);
+                overflow: hidden;
+            }
+
+            .code{
+                position: absolute;
+                top: 0;
+                left: 100%;
+                width: calc(var(--mm) * 4);
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: var(--brown-border);
+                font-family: 'Sansita', sans-serif;
+                font-size: calc(var(--mm) * 2.9);
+                font-weight: 800;
+                letter-spacing: calc(var(--mm) * 0.3);
+                line-height: 1;
+                writing-mode: vertical-rl;
+            }
 
             .cardRow{
                 display: flex;

@@ -1,5 +1,6 @@
 import type { PlayerNumber } from "../slice/player-slice";
 import { shuffle } from "./array-helpers";
+import { createRandom } from "./random";
 
 export const CARDS_PER_STRIP = 6;
 export const COLUMNS_PER_CARD = 9;
@@ -21,7 +22,7 @@ export const getNumbersOfColumn = (column: number): number[] =>
 
 // For each card of a strip, tells how many numbers go in each column: at least one, at most three, fifteen in total.
 // Every column has to be used up by the six cards, so when a column would have too many numbers for the cards left, those numbers are assigned first.
-const createColumnsCounts = (): number[][] => {
+const createColumnsCounts = (random: () => number): number[][] => {
   const remainings: number[] = Array.from(
     { length: COLUMNS_PER_CARD },
     (_, i) => getNumbersOfColumn(i + 1).length - CARDS_PER_STRIP
@@ -47,7 +48,7 @@ const createColumnsCounts = (): number[][] => {
         .map((_, column) => column)
         .filter((column) => remainings[column] > 0 && counts[column] < ROWS_PER_CARD);
 
-      addNumber(availableColumns[Math.floor(Math.random() * availableColumns.length)]);
+      addNumber(availableColumns[Math.floor(random() * availableColumns.length)]);
     }
 
     return counts;
@@ -55,7 +56,10 @@ const createColumnsCounts = (): number[][] => {
 };
 
 // Puts fifteen numbers in three rows of five, each one in its own column and growing from top to bottom
-export const getCardStructure = (numbers: number[]): PlayerNumber[][] => {
+export const getCardStructure = (
+  numbers: number[],
+  random: () => number = Math.random
+): PlayerNumber[][] => {
   const card: PlayerNumber[][] = Array.from({ length: ROWS_PER_CARD }, () =>
     Array.from({ length: COLUMNS_PER_CARD }, (_, i) => ({
       checked: false,
@@ -64,8 +68,14 @@ export const getCardStructure = (numbers: number[]): PlayerNumber[][] => {
     }))
   );
 
-  const columns: number[] = shuffle(Array.from({ length: COLUMNS_PER_CARD }, (_, i) => i + 1));
-  const rows: number[] = shuffle(Array.from({ length: ROWS_PER_CARD }, (_, i) => i));
+  const columns: number[] = shuffle(
+    Array.from({ length: COLUMNS_PER_CARD }, (_, i) => i + 1),
+    random
+  );
+  const rows: number[] = shuffle(
+    Array.from({ length: ROWS_PER_CARD }, (_, i) => i),
+    random
+  );
 
   // going on with the same turn from a column to the next one, every row ends up with five numbers
   let turn = 0;
@@ -87,17 +97,22 @@ export const getCardStructure = (numbers: number[]): PlayerNumber[][] => {
   return card;
 };
 
-// A whole strip uses all the ninety numbers without repeating them, we create it and then take only the cards we need
-export const createCards = (cardsNumber: number): PlayerNumber[][][] => {
+// A whole strip has six cards and uses all the ninety numbers without repeating them.
+// The same strip number always gives the same cards, that's how a card can be rebuilt from its code:
+// changing anything here makes the codes already printed on paper useless
+export const createStrip = (stripNumber: number): PlayerNumber[][][] => {
+  const random = createRandom(stripNumber);
+
   const repository: number[][] = Array.from({ length: COLUMNS_PER_CARD }, (_, i) =>
-    shuffle(getNumbersOfColumn(i + 1))
+    shuffle(getNumbersOfColumn(i + 1), random)
   );
 
-  return shuffle(createColumnsCounts())
-    .slice(0, cardsNumber)
-    .map((counts) =>
-      getCardStructure(counts.flatMap((count, column) => repository[column].splice(0, count)))
-    );
+  return shuffle(createColumnsCounts(random), random).map((counts) =>
+    getCardStructure(
+      counts.flatMap((count, column) => repository[column].splice(0, count)),
+      random
+    )
+  );
 };
 
 // Used for everything that comes from outside the game: saved cards, saved games and cards chosen by hand

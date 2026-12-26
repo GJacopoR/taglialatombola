@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createCards } from "./card-generator";
+import { createCards as createCodedCards } from "./card-codes";
 import { getBestPrize } from "./prizes";
+
+const createCards = (cardsNumber: number) => createCodedCards(cardsNumber).cards;
 
 const createCheckedCards = (cardsNumber: number, card: number, row: number, checked: number) => {
   const cards = createCards(cardsNumber);

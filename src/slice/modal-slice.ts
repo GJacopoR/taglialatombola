@@ -4,7 +4,7 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 
 export type BodySelectionContent = 'options' | 'new'
 
-export type ModalName = 'cards' | 'restart' | 'save'
+export type ModalName = 'cards' | 'restart' | 'save' | 'verify'
 
 export interface ModalSlice {
   bodySelectionContent: BodySelectionContent,

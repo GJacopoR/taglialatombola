@@ -4,6 +4,7 @@ import { useAppSelector } from "../../slice/hooks";
 import * as modal from "../../slice/modal-slice";
 import * as player from "../../slice/player-slice";
 import { useAppDispatch } from "../../slice/hooks";
+import type { CodedCards } from "../../assets/card-codes";
 import { loadCards } from "../../assets/game-storage";
 import { NavigateFunction, useNavigate } from "react-router-dom";
 
@@ -17,7 +18,7 @@ function CardSelectorModal() {
 
   const isModalOpen: boolean = useAppSelector(modal.selectOpenModal) === "cards";
 
-  const savedCards: player.PlayerNumber[][][] | undefined = useMemo(
+  const savedCards: CodedCards | undefined = useMemo(
     () => (isModalOpen ? loadCards() : undefined),
     [isModalOpen]
   );

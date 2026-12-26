@@ -1,6 +1,7 @@
 import SaveCardsModalComponent from "./save-cards-modal";
 import { useAppSelector } from "../../slice/hooks";
 import * as modal from "../../slice/modal-slice";
+import * as player from "../../slice/player-slice";
 import { useAppDispatch } from "../../slice/hooks";
 import { saveCards } from "../../assets/game-storage";
 
@@ -9,14 +10,15 @@ function SaveCardsModal() {
 
   const isModalOpen = useAppSelector(modal.selectOpenModal) === "save";
 
-  const structure = useAppSelector((state) => state.player.cardsStructure);
+  const cards = useAppSelector(player.selectCardsStructure);
+  const codes = useAppSelector(player.selectCardsCodes);
 
   const handleClose = (): void => {
     dispatch(modal.close());
   };
 
   const handleSave = (): void => {
-    saveCards(structure);
+    saveCards({ cards, codes });
     dispatch(modal.close());
   };
 

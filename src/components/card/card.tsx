@@ -2,11 +2,12 @@ import Number from "../number";
 import { PlayerNumber } from "../../slice/player-slice";
 import classes from "./card.module.scss";
 
-interface CardStructure {
+interface CardProps {
   cardStructure: PlayerNumber[][];
+  isReadOnly?: boolean;
 }
 
-function Card({ cardStructure }: CardStructure) {
+function Card({ cardStructure, isReadOnly }: CardProps) {
   return (
     <article className={classes.card}>
       {cardStructure.map((currentRow: PlayerNumber[], i: number) => (
@@ -17,6 +18,7 @@ function Card({ cardStructure }: CardStructure) {
                 key={currentNumber.value + "_number_box"}
                 checked={currentNumber.checked}
                 column={currentNumber.column}
+                isReadOnly={isReadOnly}
                 value={currentNumber.value}
               />
             ) : (
