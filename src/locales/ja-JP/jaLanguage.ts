@@ -77,6 +77,7 @@ export const jaLanguage = {
             terno: "テルノ",
             quaterna: "クアテルナ",
             cinquina: "チンクイナ",
+            decina: "デチーナ",
             tombola: "トンボラ"
         },
         no: "いいえ",

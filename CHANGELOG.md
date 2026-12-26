@@ -1,5 +1,21 @@
 # Novità
 
+## 1.4.0
+
+### Aggiunto
+
+- **Decina**, o doppia cinquina: un nuovo premio tra cinquina e tombola. Si fa con due righe complete della stessa cartella, una subito sotto l'altra; la prima e la terza da sole non bastano.
+  - Il giocatore la vede da solo, il tenitore la assegna come gli altri premi, anche sulla TV e dal codice della cartella.
+  - Chi non la gioca può ignorarla.
+
+### Corretto
+
+- Sui telefoni piccoli in orizzontale il tabellone del tenitore non esce più dal bordo destro.
+
+### Da sapere
+
+- Cartelle salvate, codici già stampati e partite in corso restano validi.
+
 ## 1.3.1
 
 ### Corretto

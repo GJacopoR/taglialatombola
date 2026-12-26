@@ -242,5 +242,10 @@
         .bodyContainer .lastExtractedNumber{
             border-width: 6px;
         }
+
+        // as wide as the board, not to push it out of the small phones
+        .bodyContainer .lowerBodyContainer .buttonsContainer .button{
+            width: min(25vw, 15rem);
+        }
     }
 }
