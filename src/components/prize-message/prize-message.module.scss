@@ -54,6 +54,31 @@
     }
 }
 
+// folded phones: two lines
+@media screen and (max-width: 310px) {
+    .prizeMessageContainer .prizeMessage{
+        font-size: 0.75rem;
+        line-height: 1;
+        white-space: normal;
+    }
+}
+
+// phones held horizontally have the end game button on the right
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    .prizeMessageContainer{
+        margin-right: 16rem;
+    }
+}
+
+@media screen and (orientation: landscape) and (max-height: 500px) and (max-width: 640px) {
+    .prizeMessageContainer .prizeMessage{
+        gap: 0.35rem;
+        font-size: 0.8rem;
+        letter-spacing: 0;
+        padding: 0 0.25rem;
+    }
+}
+
 @media screen and (min-width: 1024px) {
     .prizeMessageContainer .prizeMessage{
         font-size: larger;

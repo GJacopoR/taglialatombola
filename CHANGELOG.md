@@ -1,5 +1,13 @@
 # Novità
 
+## 1.3.1
+
+### Corretto
+
+- **Tutte le cartelle in gioco sono sempre a schermo insieme**, da una a sei, in verticale e in orizzontale. Dalla 1.2.0, su molti telefoni, alcune si vedevano solo scorrendo.
+- Con le caselle basse il cerchio dei numeri segnati si allarga, così non copre le cifre.
+- Il messaggio del premio non finisce più sotto gli altri tasti sui telefoni piccoli, e su computer i tasti in alto non toccano più le cartelle.
+
 ## 1.3.0
 
 ### Aggiunto

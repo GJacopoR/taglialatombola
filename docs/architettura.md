@@ -35,7 +35,7 @@ Due finestre aperte sullo stesso dispositivo restano allineate: quando una salva
 - Lo sfondo è un'immagine vera in `index.html`, non un `background-image`: il browser sceglie da solo la misura giusta tra otto e la carica per prima.
 - Il titolo è già scritto in `index.html`, con le sue lettere incluse nel foglio di stile: compare prima ancora che parta l'app.
 - La home è nel file principale. Le altre pagine sono file separati, caricati da `src/views/index.ts` appena il browser è libero.
-- `src/assets/cards-layout.ts` prova tutte le disposizioni delle cartelle nello spazio libero e tiene quella con i numeri più grandi. Sotto i 36 px di altezza le caselle non si rimpiccioliscono più: scorre solo la zona delle cartelle.
+- `src/assets/cards-layout.ts` prova tutte le disposizioni delle cartelle nello spazio libero e tiene quella con i numeri più grandi. Regola fissa: **tutte le cartelle in gioco stanno sempre a schermo insieme**, in verticale e in orizzontale. Se manca spazio si rimpiccioliscono le caselle, la pagina non scorre mai.
 - `Rubik Numbers` è la versione piena di Rubik Maps, ridotta alle sole cifre. Va usata per ogni numero da leggere al volo.
 - I contorni dei testi usano `--light-glow` e `--brown-glow`: aloni sovrapposti a mano su Safari quasi non si vedono.
 
