@@ -1,0 +1,50 @@
+.constructorContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .header{
+        color: var(--readable-red);
+        font-family: 'Sansita', sans-serif;
+        letter-spacing: 1px;
+        text-shadow: var(--light-glow);
+
+        & h2, p {
+            margin: 0.5rem 0;
+        }
+    }
+
+    .card{
+        background-color: burlywood;
+        border: solid 1px burlywood;
+        border-radius: 3px;
+        margin: 1rem 0;
+        max-width: 40rem;
+        width: 100%;
+
+        .cardRow{
+            display: flex;
+
+            .box{
+                appearance: none;
+                flex: 1 1 0;
+                min-width: 0;
+                height: 2.75rem;
+                background-color: blanchedalmond;
+                border: solid 2px burlywood;
+                border-radius: 3px;
+                color: #3d3d3d;
+                font-family: 'Rubik Maps', serif;
+                font-size: larger;
+                font-weight: bold;
+                padding: 0;
+                text-align: center;
+                text-align-last: center;
+            }
+
+            .box:disabled{
+                background-color: burlywood;
+            }
+        }
+    }
+}

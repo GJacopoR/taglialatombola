@@ -1,4 +1,5 @@
-import { NavigateFunction, useNavigate } from "react-router-dom";
+import { NavigateFunction, useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Button from "../button";
 import classes from "./back-button.module.scss";
 
@@ -14,15 +15,24 @@ function BackButton({
   size,
 }: BackButtonProps): JSX.Element {
   const navigate: NavigateFunction = useNavigate();
+  const { key } = useLocation();
+  const { t } = useTranslation();
+
+  // "default" means that the app has been opened directly on this page, so there's nothing to go back to
+  const handleBack = (): void => {
+    key === "default" ? navigate("/", { replace: true }) : navigate(-1);
+  };
 
   return (
     <Button
+      ariaLabel={t("commons.back")}
       className={`${classes.backButton}
         ${size && classes[size + "Button"]}
         ${className && className}`}
-      onClick={onClick ? onClick : () => navigate(-1)}
+      onClick={onClick ? onClick : handleBack}
       children={
         <svg
+          aria-hidden="true"
           className={classes.backIcon}
           fill="#ff0000"
           height="111px"

@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import BackButton from "../back-button";
 import Button from "../button";
 import classes from "./card-selector-modal.module.scss";
@@ -6,15 +5,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import CloseButton from "../close-button";
 import { useTranslation } from "react-i18next";
 import { TFunction } from "i18next";
-
-const MAX_CARDS_PER_PLAYER: number = 6;
+import { useModalAccessibility } from "../../assets/useModalAccessibility";
+import { CARDS_PER_STRIP } from "../../assets/card-generator";
+import { BodySelectionContent } from "../../slice/modal-slice";
 
 interface CardSelectorModalProps {
   areCardsSaved: boolean;
-  bodySelectionContent: "options" | "new" | "load" | "create";
+  bodySelectionContent: BodySelectionContent;
   isModalOpen: boolean;
   onBack: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  onClose: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onChooseNumbers: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onClose: () => void;
   onLoad: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onNewCardsClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onNewCardsNumberClick: (cardsNumber: number) => void;
@@ -25,12 +26,14 @@ function CardSelectorModal({
   bodySelectionContent,
   isModalOpen,
   onBack,
+  onChooseNumbers,
   onClose,
   onLoad,
   onNewCardsClick,
   onNewCardsNumberClick,
 }: CardSelectorModalProps): JSX.Element {
   const { t } = useTranslation();
+  const modalRef = useModalAccessibility(isModalOpen, onClose);
 
   return (
     <AnimatePresence>
@@ -42,11 +45,16 @@ function CardSelectorModal({
             transition={{ duration: 0.15 }}
           ></motion.div>
 
-          <motion.main
+          <motion.section
+            aria-labelledby="cardsModalTitle"
+            aria-modal="true"
             className={classes.modal}
             initial={{ translateY: 300, opacity: 0 }}
             animate={{ translateY: 0, opacity: 1 }}
             exit={{ translateY: 100, opacity: 0 }}
+            ref={modalRef}
+            role="dialog"
+            tabIndex={-1}
             transition={{ duration: 0.5, type: "spring" }}
           >
             {bodySelectionContent !== "options" && (
@@ -66,12 +74,13 @@ function CardSelectorModal({
             {getBodyContent(
               areCardsSaved,
               bodySelectionContent,
+              onChooseNumbers,
               onLoad,
               onNewCardsClick,
               onNewCardsNumberClick,
               t
             )}
-          </motion.main>
+          </motion.section>
         </aside>
       )}
     </AnimatePresence>
@@ -82,7 +91,8 @@ export default CardSelectorModal;
 
 function getBodyContent(
   areCardsSaved: boolean,
-  bodySelectionContent: "options" | "new" | "load" | "create",
+  bodySelectionContent: BodySelectionContent,
+  onChooseNumbers: (e: React.MouseEvent<HTMLButtonElement>) => void,
   onLoad: (e: React.MouseEvent<HTMLButtonElement>) => void,
   onNewCardsClick: (e: React.MouseEvent<HTMLButtonElement>) => void,
   onNewCardsNumberClick: (cardsNumber: number) => void,
@@ -92,59 +102,47 @@ function getBodyContent(
     case "new":
       return (
         <section className={classes.modalBody}>
-          <header className={classes.header}>
+          <header className={classes.header} id="cardsModalTitle">
             {t("home.cardSelectorModal.newCardsMessage")}
           </header>
 
-          <main className={classes.cardsNumberSelectorContainer}>
-            {Array.from({ length: MAX_CARDS_PER_PLAYER }, (_, i) => i + 1).map(
+          <div className={classes.cardsNumberSelectorContainer}>
+            {Array.from({ length: CARDS_PER_STRIP }, (_, i) => i + 1).map(
               (cardsNumber) => (
-                <Link
+                <Button
+                  className={classes.cardsNumberButton}
                   key={cardsNumber + "_card_per_player"}
-                  to={"/tymbola/player"}
-                >
-                  <Button
-                    className={classes.cardsNumberButton}
-                    label={String(cardsNumber)}
-                    onClick={() => onNewCardsNumberClick(cardsNumber)}
-                  />
-                </Link>
+                  label={String(cardsNumber)}
+                  onClick={() => onNewCardsNumberClick(cardsNumber)}
+                />
               )
             )}
-          </main>
+          </div>
         </section>
       );
-
-    // case "load":
-    //   return <section className={classes.modalBody}></section>;
-
-    case "create":
-      return <section className={classes.modalBody}></section>;
 
     default:
       return (
         <section className={classes.modalBody}>
-          <header className={classes.header}>
+          <header className={classes.header} id="cardsModalTitle">
             {t("home.cardSelectorModal.baseMessage")}
           </header>
 
-          <main className={classes.defaultContent}>
+          <div className={classes.defaultContent}>
             <Button
               label={t("home.cardSelectorModal.newCardsButton")}
               onClick={onNewCardsClick}
             />
-            <Link to={"/tymbola/player"}>
-              <Button
-                label={t("home.cardSelectorModal.loadCardsButton")}
-                disabled={!areCardsSaved}
-                onClick={onLoad}
-              />
-            </Link>
+            <Button
+              label={t("home.cardSelectorModal.loadCardsButton")}
+              disabled={!areCardsSaved}
+              onClick={onLoad}
+            />
             <Button
               label={t("home.cardSelectorModal.chooseCardsButton")}
-              disabled
+              onClick={onChooseNumbers}
             />
-          </main>
+          </div>
         </section>
       );
   }

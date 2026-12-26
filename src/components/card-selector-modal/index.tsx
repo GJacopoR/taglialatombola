@@ -1,30 +1,44 @@
+import { useMemo } from "react";
 import CardSelectorModalComponent from "./card-selector-modal";
 import { useAppSelector } from "../../slice/hooks";
 import * as modal from "../../slice/modal-slice";
 import * as player from "../../slice/player-slice";
 import { useAppDispatch } from "../../slice/hooks";
+import { loadCards } from "../../assets/game-storage";
+import { NavigateFunction, useNavigate } from "react-router-dom";
 
 function CardSelectorModal() {
   const dispatch = useAppDispatch();
+  const navigate: NavigateFunction = useNavigate();
 
-  const savedCards = localStorage.getItem("player-cards");
+  const bodySelectionContent: modal.BodySelectionContent = useAppSelector(
+    modal.selectBodySelectionContent
+  );
 
-  const bodySelectionContent: "options" | "new" | "load" | "create" =
-    useAppSelector((state) => state.modal.bodySelectionContent);
+  const isModalOpen: boolean = useAppSelector(modal.selectOpenModal) === "cards";
 
-  const isModalOpen: boolean = useAppSelector((state) => state.modal.isOpen);
+  const savedCards: player.PlayerNumber[][][] | undefined = useMemo(
+    () => (isModalOpen ? loadCards() : undefined),
+    [isModalOpen]
+  );
 
   const handleBack = (): void => {
     dispatch(modal.setBodySelectionContent("options"));
   };
 
   const handleClose = (): void => {
-    dispatch(modal.toggle());
+    dispatch(modal.close());
+  };
+
+  const handleChooseNumbers = (): void => {
+    navigate("/constructor");
   };
 
   const handleLoad = (): void => {
-    savedCards && dispatch(player.setSavedNumbers(JSON.parse(savedCards)));
-    dispatch(modal.toggle());
+    if (!savedCards) return;
+
+    dispatch(player.setSavedNumbers(savedCards));
+    navigate("/player");
   };
 
   const handleNewCardsClick = (): void => {
@@ -33,7 +47,7 @@ function CardSelectorModal() {
 
   const handleNewCardsNumberClick = (cardsNumber: number): void => {
     dispatch(player.setRandomNumbers(cardsNumber));
-    dispatch(modal.toggle());
+    navigate("/player");
   };
 
   return (
@@ -42,6 +56,7 @@ function CardSelectorModal() {
       bodySelectionContent={bodySelectionContent}
       isModalOpen={isModalOpen}
       onBack={handleBack}
+      onChooseNumbers={handleChooseNumbers}
       onClose={handleClose}
       onLoad={handleLoad}
       onNewCardsClick={handleNewCardsClick}

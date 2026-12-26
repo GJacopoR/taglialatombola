@@ -1,5 +1,6 @@
 import classes from "./caller-card.module.scss";
 import * as caller from "../../slice/caller-slice";
+import { useTranslation } from "react-i18next";
 
 interface CallerCardProps {
   boxes: number[];
@@ -7,29 +8,24 @@ interface CallerCardProps {
 }
 
 function CallerCard({ boxes, history }: CallerCardProps) {
+  const { t } = useTranslation();
+
   return (
-    <section>
-      <main className={classes.cardsContainer}>
-        <section className={classes.card}>
-          {boxes.map((box) => (
-            <label
-              className={classes.boxContainer}
-              htmlFor="box"
-              key={box + "_box"}
-            >
-              <span
-                className={`${classes.boxLabel} ${
-                  history.some(
-                    (tombolaNumber) => tombolaNumber.number === box
-                  ) && classes.boxLabelChecked
-                }`}
-              >
-                <p>{box}</p>
-              </span>
-            </label>
-          ))}
-        </section>
-      </main>
+    <section className={classes.card}>
+      {boxes.map((box) => {
+        const isChecked: boolean = history.some((tombolaNumber) => tombolaNumber.number === box);
+
+        return (
+          <div className={classes.boxContainer} key={box + "_box"}>
+            <span className={`${classes.boxLabel} ${isChecked && classes.boxLabelChecked}`}>
+              <p>
+                {box}
+                {isChecked && <span className="visuallyHidden"> {t("callerView.called")}</span>}
+              </p>
+            </span>
+          </div>
+        );
+      })}
     </section>
   );
 }

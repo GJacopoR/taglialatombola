@@ -14,13 +14,12 @@ function LanguageSelector({
   className,
   handleLanguageChange,
 }: LanguageSelectorComponentProps) {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
 
   return (
     <form>
-      <label htmlFor="languageSelect"></label>
       <select
-        aria-label="Language select"
+        aria-label={t("commons.language")}
         className={`${classes.select} ${className && className}`}
         id="languageSelect"
         name="languageSelect"

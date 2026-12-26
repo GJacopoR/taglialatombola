@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components */
 import HomeComponent from "./home";
 import { useAppDispatch, useAppSelector } from "../../slice/hooks";
 import * as caller from "../../slice/caller-slice";
@@ -19,6 +18,10 @@ function Home() {
     player.selectIsPlayerGameOngoing
   );
 
+  const handleCallerStart = (): void => {
+    navigate("/caller");
+  };
+
   const handleEndCallerGame = (): void => {
     dispatch(caller.restart());
   };
@@ -28,17 +31,18 @@ function Home() {
   };
 
   const handleGameReturn = (): void => {
-    navigate(1);
+    navigate(isCallerGameOngoing ? "/caller" : "/player");
   };
 
   const handleModalOpen = (): void => {
-    dispatch(modal.toggle());
+    dispatch(modal.open("cards"));
   };
 
   return (
     <HomeComponent
       isCallerGameOngoing={isCallerGameOngoing}
       isPlayerGameOngoing={isPlayerGameOngoing}
+      onCallerStart={handleCallerStart}
       onEndCallerGame={handleEndCallerGame}
       onEndPlayerGame={handleEndPlayerGame}
       onGameReturn={handleGameReturn}

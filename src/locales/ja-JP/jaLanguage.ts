@@ -2,8 +2,8 @@ import { itLanguage } from "../it-IT/itLanguage";
 
 export const jaLanguage = {
     home: {
-        callerButton: "呼び出し役 \n (電話をかける人)",
-        playerButton: "プレイヤー \n (得点する人)",
+        callerButton: "呼び出し役 \n (読み上げる人)",
+        playerButton: "プレイヤー \n (印をつける人)",
         ongoingGameMessage: "現在、{{PLAYER_TYPE}} ゲームが進行中です。",
         ongoingGameSubmessage: "終了すると、保存されていないカードはすべて失われます。",
         endGameButton: "ゲームを終了する",
@@ -17,19 +17,45 @@ export const jaLanguage = {
         }
     },
     callerView: {
+        assignedPrizes: "獲得済みの賞",
+        autoInterval: "番号の間隔（秒）",
+        autoMode: "自動",
+        called: "呼ばれました",
+        history: "呼ばれた番号",
+        lastNumber: "最後に呼ばれた番号",
         callButton: "読み上げる",
         repeatButton: "繰り返す",
-        smorfiaMode: "スフォルツァモード"
+        smorfiaMode: "スモルフィアモード"
+    },
+    constructorView: {
+        addButton: "カードを追加",
+        boxLabel: "{{ROW}}行{{COLUMN}}列",
+        message: "カード{{CARD}}の番号を選んでください",
+        playButton: "プレイ",
+        submessage: "各行に5つの番号が必要です。"
     },
     playerView: {
+        cardPrizeMessage: "カード{{CARD}}：{{PRIZE}}！",
+        prizeMessage: "{{PRIZE}}です！",
+        saveButton: "カードを保存",
         saveModal: {
             saveMessage: "現在のカードを保存しますか？",
             saveSubmessage: "以前に保存されたカードは上書きされます。",
             saveButton: "はい、保存する",
         },
-        winnerModeMessage: "本当にトムボラですか？"
+        winnerModeMessage: "本当にトンボラですか？"
     },
     commons: {
+        back: "戻る",
+        close: "閉じる",
+        language: "言語",
+        prizes: {
+            ambo: "アンボ",
+            terno: "テルノ",
+            quaterna: "クアテルナ",
+            cinquina: "チンクイナ",
+            tombola: "トンボラ"
+        },
         no: "いいえ",
         yes: "はい",
         caller: "呼び出し役",

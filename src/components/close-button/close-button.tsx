@@ -1,4 +1,5 @@
 import Button from "../button";
+import { useTranslation } from "react-i18next";
 import classes from "./close-button.module.scss";
 
 interface CloseButtonProps {
@@ -12,8 +13,11 @@ function CloseButton({
   onClick,
   size,
 }: CloseButtonProps): JSX.Element {
+  const { t } = useTranslation();
+
   return (
     <Button
+      ariaLabel={t("commons.close")}
       className={`${classes.closeButton} ${size && classes[size + "Button"]} ${
         className && className
       }`}

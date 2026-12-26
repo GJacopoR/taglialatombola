@@ -2,8 +2,8 @@ import { itLanguage } from "../it-IT/itLanguage";
 
 export const esLanguage = {
     home: {
-        callerButton: "Guardián \n (que llama)",
-        playerButton: "Jugador \n (que notas)",
+        callerButton: "Cantador \n (quien canta)",
+        playerButton: "Jugador \n (quien marca)",
         ongoingGameMessage: "Hay una partida de {{PLAYER_TYPE}} en curso.",
         ongoingGameSubmessage: "Si la finalizas, se perderán las tarjetas no guardadas.",
         endGameButton: "Finalizar partida",
@@ -17,11 +17,27 @@ export const esLanguage = {
         }
     },
     callerView: {
+        assignedPrizes: "Premios asignados",
+        autoInterval: "Segundos entre números",
+        autoMode: "Auto",
+        called: "sacado",
+        history: "Números sacados",
+        lastNumber: "Último número sacado",
         callButton: "Sacar",
         repeatButton: "Repetir",
         smorfiaMode: "Modo Smorfia"
     },
+    constructorView: {
+        addButton: "Añadir tarjeta",
+        boxLabel: "Fila {{ROW}}, columna {{COLUMN}}",
+        message: "Elige los números de la tarjeta {{CARD}}",
+        playButton: "Jugar",
+        submessage: "Cada fila necesita cinco números."
+    },
     playerView: {
+        cardPrizeMessage: "Tarjeta {{CARD}}: ¡{{PRIZE}}!",
+        prizeMessage: "¡Has hecho {{PRIZE}}!",
+        saveButton: "Guardar tarjetas",
         saveModal: {
             saveMessage: "¿Estás seguro de que quieres guardar las tarjetas actuales?",
             saveSubmessage: "Se sobrescribirán las tarjetas guardadas anteriormente.",
@@ -30,9 +46,19 @@ export const esLanguage = {
         winnerModeMessage: "¿De verdad hay Tombola?"
     },
     commons: {
+        back: "Volver",
+        close: "Cerrar",
+        language: "Idioma",
+        prizes: {
+            ambo: "Ambo",
+            terno: "Terno",
+            quaterna: "Cuaterna",
+            cinquina: "Quintina",
+            tombola: "Tombola"
+        },
         no: "No",
         yes: "Sí",
-        caller: "Guardián",
+        caller: "Cantador",
         player: "Jugador",
         endGame: "Fin de la partida",
         noBackButton: "No, volver",
@@ -42,4 +68,4 @@ export const esLanguage = {
             endGameButton: "Sí, finalizar"
         }
     }
-} satisfies typeof itLanguage
+} satisfies typeof itLanguage;

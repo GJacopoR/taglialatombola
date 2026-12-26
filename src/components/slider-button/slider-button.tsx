@@ -1,11 +1,10 @@
-import { InputHTMLAttributes } from 'react';
 import classes from './slider-button.module.scss';
 
 interface SliderButtonProps {
     checkboxId?: string
     isChecked: boolean,
     label?: string,
-    onSwitchClick: (e: InputHTMLAttributes<HTMLInputElement>) => void,
+    onSwitchClick: () => void,
 }
 
 function SliderButton ({checkboxId, isChecked, label, onSwitchClick}:SliderButtonProps) {
@@ -14,6 +13,7 @@ function SliderButton ({checkboxId, isChecked, label, onSwitchClick}:SliderButto
                 checked={isChecked}
                 id={checkboxId}
                 onChange={onSwitchClick}
+                role="switch"
                 type="checkbox" />
             <span className={classes.slider}></span>
             <span className={`${classes.label} ${!isChecked && classes.labelDeactive}`}>

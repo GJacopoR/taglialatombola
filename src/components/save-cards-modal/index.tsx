@@ -1,26 +1,23 @@
 import SaveCardsModalComponent from "./save-cards-modal";
 import { useAppSelector } from "../../slice/hooks";
-// import * as player from "../../slice/player-slice";
 import * as modal from "../../slice/modal-slice";
 import { useAppDispatch } from "../../slice/hooks";
-// import { setCookie } from "../../assets/cookie-helpers";
+import { saveCards } from "../../assets/game-storage";
 
 function SaveCardsModal() {
   const dispatch = useAppDispatch();
 
-  const isModalOpen = useAppSelector((state) => state.modal.isOpen);
+  const isModalOpen = useAppSelector(modal.selectOpenModal) === "save";
 
   const structure = useAppSelector((state) => state.player.cardsStructure);
 
   const handleClose = (): void => {
-    dispatch(modal.toggle());
+    dispatch(modal.close());
   };
 
   const handleSave = (): void => {
-    localStorage.setItem("player-cards", JSON.stringify(structure));
-    // const jsonStructure = JSON.stringify(structure);
-    // setCookie("player-cards", jsonStructure, 390);
-    dispatch(modal.toggle());
+    saveCards(structure);
+    dispatch(modal.close());
   };
 
   return (

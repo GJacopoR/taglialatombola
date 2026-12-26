@@ -9,17 +9,17 @@ function RestartModal() {
   const dispatch = useAppDispatch();
 
   const isCallerGameOngoing = useAppSelector(caller.selectIsCallerGameOngoing);
-  const isModalOpen = useAppSelector((state) => state.modal.isOpen);
+  const isModalOpen = useAppSelector(modal.selectOpenModal) === "restart";
   const isPlayerGameOngoing = useAppSelector(player.selectIsPlayerGameOngoing);
 
   const handleClose = (): void => {
-    dispatch(modal.toggle());
+    dispatch(modal.close());
   };
 
   const handleRestart = (): void => {
     isCallerGameOngoing && dispatch(caller.restart());
     isPlayerGameOngoing && dispatch(player.resetCardsStates());
-    dispatch(modal.toggle());
+    dispatch(modal.close());
   };
 
   return (

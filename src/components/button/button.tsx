@@ -1,6 +1,7 @@
 import classes from "./button.module.scss";
 
 interface ButtonProps {
+  ariaLabel?: string;
   children?: React.ReactNode;
   className?: string;
   disabled?: boolean;
@@ -11,6 +12,7 @@ interface ButtonProps {
 }
 
 function Button({
+  ariaLabel,
   children,
   className,
   disabled,
@@ -21,6 +23,7 @@ function Button({
 }: ButtonProps): JSX.Element {
   return (
     <button
+      aria-label={ariaLabel}
       className={
         className
           ? classes.defaultButton +

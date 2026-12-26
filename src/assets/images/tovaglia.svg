@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+  <defs>
+    <pattern id="trama" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#e01212" d="M0 0h2v2H0zM2 2h2v2H2z" />
+    </pattern>
+  </defs>
+  <path fill="#f7f3f0" d="M0 0h56v56H0z" />
+  <path fill="#e01212" d="M0 0h28v28H0z" />
+  <path fill="url(#trama)" d="M28 0h28v28H28zM0 28h28v28H0z" />
+</svg>

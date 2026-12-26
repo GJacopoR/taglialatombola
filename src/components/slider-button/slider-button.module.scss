@@ -11,22 +11,19 @@
             font-family: 'Sansita', sans-serif;
             font-weight: 800;
             position: absolute;
-            top: 40px;
-            line-height: 12px;
+            top: 42px;
+            line-height: 14px;
             font-size: smaller;
-            color: red;
+            color: var(--readable-red);
+            text-shadow: var(--light-glow);
             display: flex;
             justify-content: center;
             text-wrap: nowrap;
             width: 100%;
         }
         
-        input:checked .label {
-            color: gray;
-        }
-
         .labelDeactive{
-            color: grey;
+            color: #4a4a4a;
         }
     }
     
@@ -72,8 +69,9 @@
         background-color: red;
     }
     
-    input:focus + .slider {
-        box-shadow: 0 0 1px #353535;
+    input:focus-visible + .slider {
+        outline: solid 3px darkred;
+        outline-offset: 2px;
     }
     
     input:checked + .slider:before {

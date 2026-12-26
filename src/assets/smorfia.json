@@ -3,11 +3,11 @@
     "1": {
       "number": 1,
       "pronunciation": "Une",
-      "smorfia_meaning": "'L'Italia",
+      "smorfia_meaning": "L'Italia",
       "it_meaning": "L'Italia",
       "en_meaning": "Italy",
       "es_meaning": "Italia",
-      "jp_meaning": "イタリア"
+      "ja_meaning": "イタリア"
     },
     "2": {
       "number": 2,
@@ -16,7 +16,7 @@
       "it_meaning": "La bambina",
       "en_meaning": "The little girl",
       "es_meaning": "La niña",
-      "jp_meaning": "女の子供"
+      "ja_meaning": "女の子供"
     },
     "3": {
       "number": 3,
@@ -25,7 +25,7 @@
       "it_meaning": "Il gatto",
       "en_meaning": "The cat",
       "es_meaning": "El gato",
-      "jp_meaning": "猫"
+      "ja_meaning": "猫"
     },
     "4": {
       "number": 4,
@@ -34,7 +34,7 @@
       "it_meaning": "Il maiale",
       "en_meaning": "The pig",
       "es_meaning": "El cerdo",
-      "jp_meaning": "豚"
+      "ja_meaning": "豚"
     },
     "5": {
       "number": 5,
@@ -43,16 +43,16 @@
       "it_meaning": "La mano",
       "en_meaning": "The hand",
       "es_meaning": "La mano",
-      "jp_meaning": "手"
+      "ja_meaning": "手"
     },
     "6": {
       "number": 6,
       "pronunciation": "Seie",
-      "smorfia_meaning": "'Chéll ca uard ndérr",
+      "smorfia_meaning": "Chéll ca uard ndérr",
       "it_meaning": "Quella che guarda a terra",
       "en_meaning": "She who looks at the ground",
       "es_meaning": "El que mira hacia el suelo",
-      "jp_meaning": "見下している人"
+      "ja_meaning": "見下している人"
     },
     "7": {
       "number": 7,
@@ -61,7 +61,7 @@
       "it_meaning": "Il vasetto",
       "en_meaning": "Pot",
       "es_meaning": "El frasco",
-      "jp_meaning": "ポット"
+      "ja_meaning": "ポット"
     },
     "8": {
       "number": 8,
@@ -70,7 +70,7 @@
       "it_meaning": "La Madonna",
       "en_meaning": "Virgin Mary",
       "es_meaning": "Virgen",
-      "jp_meaning": "マドンナ"
+      "ja_meaning": "マドンナ"
     },
     "9": {
       "number": 9,
@@ -79,7 +79,7 @@
       "it_meaning": "La figliolanza",
       "en_meaning": "The offspring",
       "es_meaning": "La filiación",
-      "jp_meaning": "息子の身分"
+      "ja_meaning": "息子の身分"
     },
     "10": {
       "number": 10,
@@ -88,7 +88,7 @@
       "it_meaning": "I fagioli",
       "en_meaning": "Beans",
       "es_meaning": "Los frijoles",
-      "jp_meaning": "豆"
+      "ja_meaning": "豆"
     },
     "11": {
       "number": 11,
@@ -97,7 +97,7 @@
       "it_meaning": "I topini",
       "en_meaning": "Mice",
       "es_meaning": "Los ratones",
-      "jp_meaning": "ネズミたち"
+      "ja_meaning": "ネズミたち"
     },
     "12": {
       "number": 12,
@@ -106,7 +106,7 @@
       "it_meaning": "I soldati",
       "en_meaning": "The soldiers",
       "es_meaning": "Los soldados",
-      "jp_meaning": "兵士"
+      "ja_meaning": "兵士"
     },
     "13": {
       "number": 13,
@@ -114,8 +114,8 @@
       "smorfia_meaning": "Sant'Antonie",
       "it_meaning": "Sant'Antonio",
       "en_meaning": "Saint Anthony",
-      "es_meaning": "San antonio",
-      "jp_meaning": "聖アントニオ"
+      "es_meaning": "San Antonio",
+      "ja_meaning": "聖アントニオ"
     },
     "14": {
       "number": 14,
@@ -124,7 +124,7 @@
       "it_meaning": "L'ubriaco",
       "en_meaning": "The drunkard",
       "es_meaning": "El borracho",
-      "jp_meaning": "酔っ払い"
+      "ja_meaning": "酔っ払い"
     },
     "15": {
       "number": 15,
@@ -133,7 +133,7 @@
       "it_meaning": "Il ragazzo",
       "en_meaning": "The boy",
       "es_meaning": "El chico",
-      "jp_meaning": "男の子"
+      "ja_meaning": "男の子"
     },
     "16": {
       "number": 16,
@@ -142,7 +142,7 @@
       "it_meaning": "Il culo",
       "en_meaning": "The ass",
       "es_meaning": "El culo",
-      "jp_meaning": "お尻"
+      "ja_meaning": "お尻"
     },
     "17": {
       "number": 17,
@@ -151,7 +151,7 @@
       "it_meaning": "La sfortuna",
       "en_meaning": "The disgrace",
       "es_meaning": "La mala suerte",
-      "jp_meaning": "不幸"
+      "ja_meaning": "不幸"
     },
     "18": {
       "number": 18,
@@ -159,8 +159,8 @@
       "smorfia_meaning": "'O sàng",
       "it_meaning": "Il sangue",
       "en_meaning": "The blood",
-      "es_meaning": "El sangre",
-      "jp_meaning": "血"
+      "es_meaning": "La sangre",
+      "ja_meaning": "血"
     },
     "19": {
       "number": 19,
@@ -169,7 +169,7 @@
       "it_meaning": "La risata",
       "en_meaning": "The laugh",
       "es_meaning": "La risa",
-      "jp_meaning": "笑い"
+      "ja_meaning": "笑い"
     },
     "20": {
       "number": 20,
@@ -178,7 +178,7 @@
       "it_meaning": "La festa",
       "en_meaning": "The party",
       "es_meaning": "La fiesta",
-      "jp_meaning": "パーティー"
+      "ja_meaning": "パーティー"
     },
     "21": {
       "number": 21,
@@ -187,7 +187,7 @@
       "it_meaning": "La donna nuda",
       "en_meaning": "The naked woman",
       "es_meaning": "La mujer desnuda",
-      "jp_meaning": "裸の女性"
+      "ja_meaning": "裸の女性"
     },
     "22": {
       "number": 22,
@@ -196,7 +196,7 @@
       "it_meaning": "Il pazzo",
       "en_meaning": "The madman",
       "es_meaning": "El loco",
-      "jp_meaning": "狂人"
+      "ja_meaning": "狂人"
     },
     "23": {
       "number": 23,
@@ -204,8 +204,8 @@
       "smorfia_meaning": "'O scem",
       "it_meaning": "Lo scemo",
       "en_meaning": "The stupid",
-      "es_meaning": "El olmo",
-      "jp_meaning": "愚かな"
+      "es_meaning": "El tonto",
+      "ja_meaning": "愚かな"
     },
     "24": {
       "number": 24,
@@ -214,7 +214,7 @@
       "it_meaning": "I poliziotti",
       "en_meaning": "The cops",
       "es_meaning": "Los guardias",
-      "jp_meaning": "警官"
+      "ja_meaning": "警官"
     },
     "25": {
       "number": 25,
@@ -223,7 +223,7 @@
       "it_meaning": "Natale",
       "en_meaning": "Christmas",
       "es_meaning": "Navidad",
-      "jp_meaning": "クリスマス"
+      "ja_meaning": "クリスマス"
     },
     "26": {
       "number": 26,
@@ -232,7 +232,7 @@
       "it_meaning": "La dolce Anna",
       "en_meaning": "Little Annie",
       "es_meaning": "Pequeña Ana",
-      "jp_meaning": "小さなアニー"
+      "ja_meaning": "小さなアニー"
     },
     "27": {
       "number": 27,
@@ -241,7 +241,7 @@
       "it_meaning": "Il vaso da notte",
       "en_meaning": "Jerry",
       "es_meaning": "El orinal",
-      "jp_meaning": "チャンバーポット"
+      "ja_meaning": "チャンバーポット"
     },
     "28": {
       "number": 28,
@@ -250,7 +250,7 @@
       "it_meaning": "Le tette",
       "en_meaning": "Tits",
       "es_meaning": "Las tetas",
-      "jp_meaning": "おっぱい"
+      "ja_meaning": "おっぱい"
     },
     "29": {
       "number": 29,
@@ -259,25 +259,25 @@
       "it_meaning": "Il mèmbro",
       "en_meaning": "Cock",
       "es_meaning": "La polla",
-      "jp_meaning": "ちんぽ"
+      "ja_meaning": "ちんぽ"
     },
     "30": {
       "number": 30,
       "pronunciation": "Trent",
       "smorfia_meaning": "'E ppall r''o tenènt",
       "it_meaning": "Le palle del tenente",
-      "en_meaning": "Lieutenent's balls",
+      "en_meaning": "Lieutenant's balls",
       "es_meaning": "Las pelotas del teniente",
-      "jp_meaning": "中尉の睾丸"
+      "ja_meaning": "中尉の睾丸"
     },
     "31": {
       "number": 31,
-      "pronunciation": "'Trentùne'",
+      "pronunciation": "Trentùne",
       "smorfia_meaning": "'O patrón 'e cas",
       "it_meaning": "Il padrone di casa",
       "en_meaning": "Landlord",
       "es_meaning": "El anfitrión",
-      "jp_meaning": "家主"
+      "ja_meaning": "家主"
     },
     "32": {
       "number": 32,
@@ -285,8 +285,8 @@
       "smorfia_meaning": "'O capetón",
       "it_meaning": "Il capitòne",
       "en_meaning": "Big-headed eel",
-      "es_meaning": "El capiton",
-      "jp_meaning": "うなぎ"
+      "es_meaning": "El capitón",
+      "ja_meaning": "うなぎ"
     },
     "33": {
       "number": 33,
@@ -295,7 +295,7 @@
       "it_meaning": "Gli anni di Cristo",
       "en_meaning": "Christ's age",
       "es_meaning": "Los años de Cristo",
-      "jp_meaning": "キリストの年齢"
+      "ja_meaning": "キリストの年齢"
     },
     "34": {
       "number": 34,
@@ -304,7 +304,7 @@
       "it_meaning": "La testa",
       "en_meaning": "Head",
       "es_meaning": "La cabeza",
-      "jp_meaning": "頭"
+      "ja_meaning": "頭"
     },
     "35": {
       "number": 35,
@@ -313,7 +313,7 @@
       "it_meaning": "L'uccellino",
       "en_meaning": "Birdie",
       "es_meaning": "El pajarito",
-      "jp_meaning": "小鳥"
+      "ja_meaning": "小鳥"
     },
     "36": {
       "number": 36,
@@ -322,7 +322,7 @@
       "it_meaning": "Le nacchere",
       "en_meaning": "Castanets",
       "es_meaning": "Las castañas",
-      "jp_meaning": "カスタネット"
+      "ja_meaning": "カスタネット"
     },
     "37": {
       "number": 37,
@@ -331,7 +331,7 @@
       "it_meaning": "Il monaco",
       "en_meaning": "The monk",
       "es_meaning": "El monje",
-      "jp_meaning": "修道士"
+      "ja_meaning": "修道士"
     },
     "38": {
       "number": 38,
@@ -340,7 +340,7 @@
       "it_meaning": "Le botte",
       "en_meaning": "The beatings",
       "es_meaning": "Los golpes",
-      "jp_meaning": "殴打"
+      "ja_meaning": "殴打"
     },
     "39": {
       "number": 39,
@@ -349,7 +349,7 @@
       "it_meaning": "La corda al collo",
       "en_meaning": "The rope around the neck",
       "es_meaning": "La cuerda al cuello",
-      "jp_meaning": "首に縄"
+      "ja_meaning": "首に縄"
     },
     "40": {
       "number": 40,
@@ -358,7 +358,7 @@
       "it_meaning": "L'ernia inguinale",
       "en_meaning": "Inguinal hernia",
       "es_meaning": "Hernia inguinal",
-      "jp_meaning": "鼠蹊ヘルニア"
+      "ja_meaning": "鼠蹊ヘルニア"
     },
     "41": {
       "number": 41,
@@ -367,7 +367,7 @@
       "it_meaning": "Il coltello",
       "en_meaning": "The knife",
       "es_meaning": "El cuchillo",
-      "jp_meaning": "ナイフ"
+      "ja_meaning": "ナイフ"
     },
     "42": {
       "number": 42,
@@ -376,7 +376,7 @@
       "it_meaning": "Il caffè",
       "en_meaning": "The coffee",
       "es_meaning": "El café",
-      "jp_meaning": "コーヒー"
+      "ja_meaning": "コーヒー"
     },
     "43": {
       "number": 43,
@@ -385,7 +385,7 @@
       "it_meaning": "La donna al balcone",
       "en_meaning": "The woman on the balcony",
       "es_meaning": "La mujer en el balcón",
-      "jp_meaning": "バルコニーの女性"
+      "ja_meaning": "バルコニーの女性"
     },
     "44": {
       "number": 44,
@@ -394,7 +394,7 @@
       "it_meaning": "Il carcere",
       "en_meaning": "The prison",
       "es_meaning": "La cárcel",
-      "jp_meaning": "刑務所"
+      "ja_meaning": "刑務所"
     },
     "45": {
       "number": 45,
@@ -403,7 +403,7 @@
       "it_meaning": "Il vino",
       "en_meaning": "The wine",
       "es_meaning": "El vino",
-      "jp_meaning": "ワイン"
+      "ja_meaning": "ワイン"
     },
     "46": {
       "number": 46,
@@ -412,7 +412,7 @@
       "it_meaning": "I denari",
       "en_meaning": "The money",
       "es_meaning": "El dinero",
-      "jp_meaning": "お金"
+      "ja_meaning": "お金"
     },
     "47": {
       "number": 47,
@@ -421,7 +421,7 @@
       "it_meaning": "Il morto",
       "en_meaning": "The dead man",
       "es_meaning": "El muerto",
-      "jp_meaning": "死人"
+      "ja_meaning": "死人"
     },
     "48": {
       "number": 48,
@@ -430,7 +430,7 @@
       "it_meaning": "Il morto che parla",
       "en_meaning": "The talking dead man",
       "es_meaning": "El muerto que habla",
-      "jp_meaning": "話す死者"
+      "ja_meaning": "話す死者"
     },
     "49": {
       "number": 49,
@@ -439,7 +439,7 @@
       "it_meaning": "Il pezzo di carne",
       "en_meaning": "The piece of meat",
       "es_meaning": "El pedazo de carne",
-      "jp_meaning": "肉の塊"
+      "ja_meaning": "肉の塊"
     },
     "50": {
       "number": 50,
@@ -448,7 +448,7 @@
       "it_meaning": "Il pane",
       "en_meaning": "The bread",
       "es_meaning": "El pan",
-      "jp_meaning": "パン"
+      "ja_meaning": "パン"
     },
     "51": {
       "number": 51,
@@ -457,7 +457,7 @@
       "it_meaning": "Il giardino",
       "en_meaning": "The garden",
       "es_meaning": "El jardín",
-      "jp_meaning": "庭園"
+      "ja_meaning": "庭園"
     },
     "52": {
       "number": 52,
@@ -466,7 +466,7 @@
       "it_meaning": "La mamma",
       "en_meaning": "The mother",
       "es_meaning": "La madre",
-      "jp_meaning": "母親"
+      "ja_meaning": "母親"
     },
     "53": {
       "number": 53,
@@ -475,7 +475,7 @@
       "it_meaning": "Il vecchio",
       "en_meaning": "The old man",
       "es_meaning": "El viejo",
-      "jp_meaning": "老人"
+      "ja_meaning": "老人"
     },
     "54": {
       "number": 54,
@@ -484,7 +484,7 @@
       "it_meaning": "Il cappello",
       "en_meaning": "The hat",
       "es_meaning": "El sombrero",
-      "jp_meaning": "帽子"
+      "ja_meaning": "帽子"
     },
     "55": {
       "number": 55,
@@ -493,7 +493,7 @@
       "it_meaning": "La musica",
       "en_meaning": "The music",
       "es_meaning": "La música",
-      "jp_meaning": "音楽"
+      "ja_meaning": "音楽"
     },
     "56": {
       "number": 56,
@@ -502,7 +502,7 @@
       "it_meaning": "La caduta",
       "en_meaning": "The fall",
       "es_meaning": "La caída",
-      "jp_meaning": "落下"
+      "ja_meaning": "落下"
     },
     "57": {
       "number": 57,
@@ -511,7 +511,7 @@
       "it_meaning": "Il gobbo",
       "en_meaning": "The hunchback",
       "es_meaning": "El jorobado",
-      "jp_meaning": "せむし男"
+      "ja_meaning": "せむし男"
     },
     "58": {
       "number": 58,
@@ -520,7 +520,7 @@
       "it_meaning": "L'imbroglio",
       "en_meaning": "The deception",
       "es_meaning": "El engaño",
-      "jp_meaning": "欺瞞"
+      "ja_meaning": "欺瞞"
     },
     "59": {
       "number": 59,
@@ -529,7 +529,7 @@
       "it_meaning": "I peli",
       "en_meaning": "The hair",
       "es_meaning": "El pelo",
-      "jp_meaning": "毛"
+      "ja_meaning": "毛"
     },
     "60": {
       "number": 60,
@@ -538,7 +538,7 @@
       "it_meaning": "Si lamenta",
       "en_meaning": "He complains",
       "es_meaning": "Se queja",
-      "jp_meaning": "彼は文句を言う"
+      "ja_meaning": "彼は文句を言う"
     },
     "61": {
       "number": 61,
@@ -547,7 +547,7 @@
       "it_meaning": "Il cacciatore",
       "en_meaning": "The hunter",
       "es_meaning": "El cazador",
-      "jp_meaning": "ハンター"
+      "ja_meaning": "ハンター"
     },
     "62": {
       "number": 62,
@@ -556,7 +556,7 @@
       "it_meaning": "Il morto ammazzato",
       "en_meaning": "The murdered man",
       "es_meaning": "El hombre muerto",
-      "jp_meaning": "殺された男"
+      "ja_meaning": "殺された男"
     },
     "63": {
       "number": 63,
@@ -565,7 +565,7 @@
       "it_meaning": "La sposa",
       "en_meaning": "The bride",
       "es_meaning": "La novia",
-      "jp_meaning": "花嫁"
+      "ja_meaning": "花嫁"
     },
     "64": {
       "number": 64,
@@ -574,7 +574,7 @@
       "it_meaning": "La marsina",
       "en_meaning": "The frock coat",
       "es_meaning": "El frac",
-      "jp_meaning": "燕尾服"
+      "ja_meaning": "燕尾服"
     },
     "65": {
       "number": 65,
@@ -583,7 +583,7 @@
       "it_meaning": "Il pianto",
       "en_meaning": "The crying",
       "es_meaning": "El llanto",
-      "jp_meaning": "泣き声"
+      "ja_meaning": "泣き声"
     },
     "66": {
       "number": 66,
@@ -592,7 +592,7 @@
       "it_meaning": "Le due zitelle",
       "en_meaning": "The two spinsters",
       "es_meaning": "Las dos solteronas",
-      "jp_meaning": "二人の老嬢"
+      "ja_meaning": "二人の老嬢"
     },
     "67": {
       "number": 67,
@@ -601,7 +601,7 @@
       "it_meaning": "Il totano nella chitarra",
       "en_meaning": "The squid in the guitar",
       "es_meaning": "El calamar en la guitarra",
-      "jp_meaning": "ギターの中のイカ"
+      "ja_meaning": "ギターの中のイカ"
     },
     "68": {
       "number": 68,
@@ -610,7 +610,7 @@
       "it_meaning": "La zuppa cotta",
       "en_meaning": "The cooked soup",
       "es_meaning": "La sopa cocida",
-      "jp_meaning": "煮込んだスープ"
+      "ja_meaning": "煮込んだスープ"
     },
     "69": {
       "number": 69,
@@ -619,7 +619,7 @@
       "it_meaning": "Sottosopra",
       "en_meaning": "Upside down",
       "es_meaning": "Al revés",
-      "jp_meaning": "上下逆さま"
+      "ja_meaning": "上下逆さま"
     },
     "70": {
       "number": 70,
@@ -628,7 +628,7 @@
       "it_meaning": "Il palazzo",
       "en_meaning": "The palace",
       "es_meaning": "El palacio",
-      "jp_meaning": "宮殿"
+      "ja_meaning": "宮殿"
     },
     "71": {
       "number": 71,
@@ -637,7 +637,7 @@
       "it_meaning": "L'uomo di merda",
       "en_meaning": "Bad man",
       "es_meaning": "Hombre malo",
-      "jp_meaning": "悪い男"
+      "ja_meaning": "悪い男"
     },
     "72": {
       "number": 72,
@@ -646,7 +646,7 @@
       "it_meaning": "La meraviglia",
       "en_meaning": "Amazement",
       "es_meaning": "Asombro",
-      "jp_meaning": "驚き"
+      "ja_meaning": "驚き"
     },
     "73": {
       "number": 73,
@@ -655,7 +655,7 @@
       "it_meaning": "Ospedale",
       "en_meaning": "Hospital",
       "es_meaning": "Hospital",
-      "jp_meaning": "病院"
+      "ja_meaning": "病院"
     },
     "74": {
       "number": 74,
@@ -664,7 +664,7 @@
       "it_meaning": "Grotta",
       "en_meaning": "Cave",
       "es_meaning": "Cueva",
-      "jp_meaning": "洞窟"
+      "ja_meaning": "洞窟"
     },
     "75": {
       "number": 75,
@@ -673,7 +673,7 @@
       "it_meaning": "Pulcinella",
       "en_meaning": "Pulcinella",
       "es_meaning": "Pulcinella",
-      "jp_meaning": "プルチネッラ"
+      "ja_meaning": "プルチネッラ"
     },
     "76": {
       "number": 76,
@@ -682,7 +682,7 @@
       "it_meaning": "Fontana",
       "en_meaning": "Fountain",
       "es_meaning": "Fuente",
-      "jp_meaning": "噴水"
+      "ja_meaning": "噴水"
     },
     "77": {
       "number": 77,
@@ -691,7 +691,7 @@
       "it_meaning": "Diavoli",
       "en_meaning": "Devils",
       "es_meaning": "Diablos",
-      "jp_meaning": "悪魔たち"
+      "ja_meaning": "悪魔たち"
     },
     "78": {
       "number": 78,
@@ -700,7 +700,7 @@
       "it_meaning": "Bella ragazza",
       "en_meaning": "Beautiful girl",
       "es_meaning": "Bella chica",
-      "jp_meaning": "美しい女の子"
+      "ja_meaning": "美しい女の子"
     },
     "79": {
       "number": 79,
@@ -709,7 +709,7 @@
       "it_meaning": "Ladro",
       "en_meaning": "Thief",
       "es_meaning": "Ladrón",
-      "jp_meaning": "泥棒"
+      "ja_meaning": "泥棒"
     },
     "80": {
       "number": 80,
@@ -718,7 +718,7 @@
       "it_meaning": "La bocca",
       "en_meaning": "The mouth",
       "es_meaning": "La boca",
-      "jp_meaning": "口"
+      "ja_meaning": "口"
     },
     "81": {
       "number": 81,
@@ -727,7 +727,7 @@
       "it_meaning": "I fiori",
       "en_meaning": "The flowers",
       "es_meaning": "Las flores",
-      "jp_meaning": "花"
+      "ja_meaning": "花"
     },
     "82": {
       "number": 82,
@@ -736,7 +736,7 @@
       "it_meaning": "La tavola imbandita",
       "en_meaning": "The laid table",
       "es_meaning": "La mesa puesta",
-      "jp_meaning": "並べられたテーブル"
+      "ja_meaning": "並べられたテーブル"
     },
     "83": {
       "number": 83,
@@ -745,7 +745,7 @@
       "it_meaning": "Il maltempo",
       "en_meaning": "The bad weather",
       "es_meaning": "El mal tiempo",
-      "jp_meaning": "悪天候"
+      "ja_meaning": "悪天候"
     },
     "84": {
       "number": 84,
@@ -754,7 +754,7 @@
       "it_meaning": "La chiesa",
       "en_meaning": "The church",
       "es_meaning": "La iglesia",
-      "jp_meaning": "教会"
+      "ja_meaning": "教会"
     },
     "85": {
       "number": 85,
@@ -763,7 +763,7 @@
       "it_meaning": "Le anime del purgatorio",
       "en_meaning": "The souls of purgatory",
       "es_meaning": "Las almas del purgatorio",
-      "jp_meaning": "煉獄の魂"
+      "ja_meaning": "煉獄の魂"
     },
     "86": {
       "number": 86,
@@ -772,7 +772,7 @@
       "it_meaning": "Il negozio",
       "en_meaning": "The shop",
       "es_meaning": "La tienda",
-      "jp_meaning": "店"
+      "ja_meaning": "店"
     },
     "87": {
       "number": 87,
@@ -781,7 +781,7 @@
       "it_meaning": "I pidocchi",
       "en_meaning": "The lice",
       "es_meaning": "Los piojos",
-      "jp_meaning": "シラミ"
+      "ja_meaning": "シラミ"
     },
     "88": {
       "number": 88,
@@ -790,7 +790,7 @@
       "it_meaning": "I caciocavalli",
       "en_meaning": "The caciocavalli",
       "es_meaning": "Los caciocavalli",
-      "jp_meaning": "カチョカヴァッロ"
+      "ja_meaning": "カチョカヴァッロ"
     },
 
     "89": {
@@ -800,7 +800,7 @@
       "it_meaning": "La vecchietta",
       "en_meaning": "The old woman",
       "es_meaning": "La viejecita",
-      "jp_meaning": "老婆婆"
+      "ja_meaning": "老婆婆"
     },
     "90": {
       "number": 90,
@@ -809,7 +809,7 @@
       "it_meaning": "La paura",
       "en_meaning": "The fear",
       "es_meaning": "El miedo",
-      "jp_meaning": "恐怖"
+      "ja_meaning": "恐怖"
     }
   }
 }

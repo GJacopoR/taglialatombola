@@ -17,11 +17,27 @@ export const enLanguage = {
         }
     },
     callerView: {
+        assignedPrizes: "Assigned prizes",
+        autoInterval: "Seconds between numbers",
+        autoMode: "Auto",
+        called: "called",
+        history: "Called numbers",
+        lastNumber: "Last called number",
         callButton: "Call",
         repeatButton: "Repeat",
         smorfiaMode: "Smorfia Mode"
     },
+    constructorView: {
+        addButton: "Add card",
+        boxLabel: "Row {{ROW}}, column {{COLUMN}}",
+        message: "Choose the numbers of card {{CARD}}",
+        playButton: "Play",
+        submessage: "Each row needs five numbers."
+    },
     playerView: {
+        cardPrizeMessage: "Card {{CARD}}: {{PRIZE}}!",
+        prizeMessage: "You got {{PRIZE}}!",
+        saveButton: "Save cards",
         saveModal: {
             saveMessage: "Are you sure you want to save the current cards?",
             saveSubmessage: "Any previously saved cards will be overwritten.",
@@ -30,6 +46,16 @@ export const enLanguage = {
         winnerModeMessage: "Did you really Tombola?"
     },
     commons: {
+        back: "Back",
+        close: "Close",
+        language: "Language",
+        prizes: {
+            ambo: "Ambo",
+            terno: "Terno",
+            quaterna: "Quaterna",
+            cinquina: "Cinquina",
+            tombola: "Tombola"
+        },
         no: "No",
         yes: "Yes",
         caller: "Caller",
@@ -42,4 +68,4 @@ export const enLanguage = {
             endGameButton: "Yes, end"
         }
     }
-} satisfies typeof itLanguage
+} satisfies typeof itLanguage;

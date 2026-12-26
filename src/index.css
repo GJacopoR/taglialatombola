@@ -14,10 +14,29 @@
   -moz-osx-font-smoothing: grayscale;
   
   --brown-border: #956d50;
+  /* the same red of the buttons, darkened enough to be read when the text is small */
+  --readable-red: #b30000;
+  --light-glow: 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7;
+  --brown-glow: 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321;
 }
 
 body {
   margin: 0;
+}
+
+:focus-visible {
+  outline: solid 3px darkred;
+  outline-offset: 2px;
+}
+
+/* only for screen readers */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (prefers-color-scheme: light) {

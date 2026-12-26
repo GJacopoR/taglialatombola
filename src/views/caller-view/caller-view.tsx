@@ -2,67 +2,129 @@ import BackButton from "../../components/back-button";
 import Button from "../../components/button";
 import classes from "./caller-view.module.scss";
 import { TombolaNumber } from "../../slice/caller-slice";
-import { InputHTMLAttributes } from "react";
+import { useEffect, useRef } from "react";
 import SliderButton from "../../components/slider-button";
 import CallerCard from "../../components/caller-card";
+import PrizesList from "../../components/prizes-list";
 import RestartModal from "../../components/restart-modal";
 import PageTransition from "../../assets/page-transition";
 import { useTranslation } from "react-i18next";
 
 interface CallerViewProps {
+  areNumbersOver: boolean;
+  autoModeInterval: number;
+  autoModeIntervals: number[];
   callerCards: number[][];
   history: TombolaNumber[];
+  isAutoMode: boolean;
   isSmorfiaMode: boolean;
+  lastMeaning?: string;
+  onAutoIntervalChange: (seconds: number) => void;
+  onAutoSwitchClick: () => void;
   onCallClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onRepeatClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onRestartClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  onSwitchClick: (e: InputHTMLAttributes<HTMLInputElement>) => void;
-  repository?: TombolaNumber[];
+  onSmorfiaSwitchClick: () => void;
 }
 
 function CallerView({
+  areNumbersOver,
+  autoModeInterval,
+  autoModeIntervals,
   callerCards,
   history,
+  isAutoMode,
   isSmorfiaMode,
+  lastMeaning,
+  onAutoIntervalChange,
+  onAutoSwitchClick,
   onCallClick,
   onRepeatClick,
   onRestartClick,
-  onSwitchClick,
+  onSmorfiaSwitchClick,
 }: CallerViewProps) {
   const { t } = useTranslation();
+
+  const historyRef = useRef<HTMLOListElement>(null);
+
+  const lastTombolaNumber: TombolaNumber | undefined = history[history.length - 1];
+
+  // the last numbers are the ones everybody asks for, so the list always shows its end
+  useEffect(() => {
+    historyRef.current?.scrollTo({ left: historyRef.current.scrollWidth });
+  }, [history]);
 
   return (
     <PageTransition isDirectionBack={true}>
       <section className={classes.callerSection}>
         <nav>
           <BackButton />
+
+          <div className={classes.autoMode}>
+            <SliderButton
+              checkboxId={"autoModeSwitch"}
+              isChecked={isAutoMode}
+              label={t("callerView.autoMode")}
+              onSwitchClick={onAutoSwitchClick}
+            />
+            {isAutoMode && (
+              <select
+                aria-label={t("callerView.autoInterval")}
+                className={classes.autoModeInterval}
+                onChange={(e) => onAutoIntervalChange(Number(e.target.value))}
+                value={autoModeInterval}
+              >
+                {autoModeIntervals.map((seconds) => (
+                  <option key={seconds + "_seconds"} value={seconds}>
+                    {seconds}"
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+
           <SliderButton
             checkboxId={"smorfiaModeSwitch"}
             isChecked={isSmorfiaMode}
             label={t("callerView.smorfiaMode")}
-            onSwitchClick={onSwitchClick}
+            onSwitchClick={onSmorfiaSwitchClick}
           />
         </nav>
 
-        <ol className={classes.historyList}>
-          {history.map((tombolaNumber) => (
-            <li className={classes.historyNumber} key={tombolaNumber?.number}>
-              {`${tombolaNumber.number}${
-                history.indexOf(tombolaNumber) === history.length - 1 ? "" : ","
-              }`}
+        <ol
+          aria-label={t("callerView.history")}
+          className={classes.historyList}
+          ref={historyRef}
+          tabIndex={0}
+        >
+          {history.map((tombolaNumber, i) => (
+            <li className={classes.historyNumber} key={tombolaNumber.number}>
+              {`${tombolaNumber.number}${i === history.length - 1 ? "" : ","}`}
             </li>
           ))}
         </ol>
 
         <main className={classes.bodyContainer}>
-          <article className={classes.lastExtractedNumber}>
-            {history && history[history.length - 1]?.number}
-          </article>
+          <div className={classes.lastExtractedContainer}>
+            <article aria-label={t("callerView.lastNumber")} className={classes.lastExtractedNumber}>
+              {lastTombolaNumber?.number}
+            </article>
 
-          <main className={classes.lowerBodyContainer}>
-            <aside className={classes.buttonsContainer}>
+            <p className={classes.lastExtractedMeaning}>
+              {isSmorfiaMode && lastTombolaNumber && (
+                <>
+                  <span lang="nap">{lastTombolaNumber.smorfia_meaning}</span>
+                  <span>{lastMeaning}</span>
+                </>
+              )}
+            </p>
+          </div>
+
+          <div className={classes.lowerBodyContainer}>
+            <div className={classes.buttonsContainer}>
               <Button
                 className={classes.button}
+                disabled={areNumbersOver}
                 label={t("callerView.callButton")}
                 onClick={onCallClick}
               />
@@ -72,13 +134,15 @@ function CallerView({
                 label={t("callerView.repeatButton")}
                 onClick={onRepeatClick}
               />
-            </aside>
+            </div>
 
             <article className={classes.callerCardsContainer}>
               {callerCards.map((callerCard, i) => (
                 <CallerCard callerCard={callerCard} key={"caller_card_" + i} />
               ))}
             </article>
+
+            <PrizesList />
 
             <Button
               className={classes.restartButton}
@@ -87,6 +151,7 @@ function CallerView({
               onClick={onRestartClick}
               children={
                 <svg
+                  aria-hidden="true"
                   height="20px"
                   width="20px"
                   version="1.1"
@@ -120,7 +185,7 @@ function CallerView({
                 </svg>
               }
             />
-          </main>
+          </div>
         </main>
 
         <RestartModal />

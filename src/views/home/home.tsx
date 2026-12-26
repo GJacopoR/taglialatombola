@@ -1,8 +1,6 @@
-import { Link } from "react-router-dom";
 import classes from "./home.module.scss";
 import CardSelectorModal from "../../components/card-selector-modal";
 import Button from "src/components/button";
-// import Header from "../../components/header";
 import PageTransition from "../../assets/page-transition";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -13,6 +11,7 @@ import Loader from "src/components/loader";
 interface HomeComponentProps {
   isCallerGameOngoing: boolean;
   isPlayerGameOngoing: boolean;
+  onCallerStart: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onEndCallerGame: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onEndPlayerGame: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onGameReturn: (e: React.MouseEvent<HTMLButtonElement>) => void;
@@ -24,6 +23,7 @@ const Header: LazyExoticComponent<() => JSX.Element> = lazy(() => import("src/co
 function Home({
   isCallerGameOngoing,
   isPlayerGameOngoing,
+  onCallerStart,
   onEndCallerGame,
   onEndPlayerGame,
   onGameReturn,
@@ -40,16 +40,15 @@ function Home({
           </Suspense>
         </header>
 
-        <main className={classes.bodyContainer}>
+        <div className={classes.bodyContainer}>
           <section className={classes.startGameSection}>
             <section className={classes.buttons}>
-              <Link to={"/tymbola/caller"} className={classes.link}>
-                <Button
-                  className={classes.button}
-                  disabled={isCallerGameOngoing || isPlayerGameOngoing}
-                  label={t("home.callerButton")}
-                />
-              </Link>
+              <Button
+                className={classes.button}
+                disabled={isCallerGameOngoing || isPlayerGameOngoing}
+                label={t("home.callerButton")}
+                onClick={onCallerStart}
+              />
 
               <Button
                 className={classes.button}
@@ -73,7 +72,7 @@ function Home({
                   transition={{ duration: 0.3 }}
                 >
                   <header>
-                    <svg fill="#ff0000" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                    <svg aria-hidden="true" fill="#ff0000" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
                       <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
                       <g
                         id="SVGRepo_tracerCarrier"
@@ -89,12 +88,11 @@ function Home({
                     </svg>
 
                     <h4 className={classes.alertTitle}>
-                      {t("home.ongoingGameMessage").replace(
-                        "{{PLAYER_TYPE}}",
-                        isCallerGameOngoing
-                          ? t("commons.caller").toLowerCase()
-                          : t("commons.player").toLowerCase()
-                      )}
+                      {t("home.ongoingGameMessage", {
+                        PLAYER_TYPE: t(
+                          isCallerGameOngoing ? "commons.caller" : "commons.player"
+                        ).toLowerCase(),
+                      })}
                     </h4>
 
                     {!isCallerGameOngoing && (
@@ -115,10 +113,9 @@ function Home({
                 </motion.section>
               )}
           </AnimatePresence>
-        </main>
-        <aside>
-          <CardSelectorModal />
-        </aside>
+        </div>
+
+        <CardSelectorModal />
       </main>
     </PageTransition>
   );

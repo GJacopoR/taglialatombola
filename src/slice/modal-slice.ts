@@ -2,34 +2,41 @@ import { createSlice } from '@reduxjs/toolkit'
 import { RootState } from '../store'
 import type { PayloadAction } from '@reduxjs/toolkit'
 
+export type BodySelectionContent = 'options' | 'new'
+
+export type ModalName = 'cards' | 'restart' | 'save'
+
 export interface ModalSlice {
-  bodySelectionContent: 'options' | 'new' | 'load' | 'create',
-  isOpen: boolean,
+  bodySelectionContent: BodySelectionContent,
+  openModal: ModalName | null,
 }
 
 const initialState: ModalSlice = {
   bodySelectionContent: 'options',
-  isOpen: false,
+  openModal: null,
 }
 
 export const modalSlice = createSlice({
   name: 'modal',
   initialState,
   reducers: {
-    setBodySelectionContent: (state, action: PayloadAction<'options' | 'new' | 'load' | 'create'>) => {
+    setBodySelectionContent: (state, action: PayloadAction<BodySelectionContent>) => {
       state.bodySelectionContent = action.payload
     },
-    toggle: (state) => {
-      state.isOpen = !state.isOpen;
+    open: (state, action: PayloadAction<ModalName>) => {
+      state.openModal = action.payload
       state.bodySelectionContent = 'options'
+    },
+    close: (state) => {
+      state.openModal = null
     },
   },
 })
 
-export const { setBodySelectionContent, toggle } = modalSlice.actions
+export const { setBodySelectionContent, open, close } = modalSlice.actions
 
 export const selectBodySelectionContent = (state: RootState) => state.modal.bodySelectionContent;
 
-export const selectIsOpen = (state: RootState) => state.modal.isOpen
+export const selectOpenModal = (state: RootState) => state.modal.openModal
 
 export default modalSlice.reducer

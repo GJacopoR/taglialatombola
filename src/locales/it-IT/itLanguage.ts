@@ -15,11 +15,27 @@ export const itLanguage = {
         }
     },
     callerView: {
+        assignedPrizes: "Premi assegnati",
+        autoInterval: "Secondi tra un numero e l'altro",
+        autoMode: "Auto",
+        called: "estratto",
+        history: "Numeri estratti",
+        lastNumber: "Ultimo numero estratto",
         callButton: "Chiama",
         repeatButton: "Ripeti",
         smorfiaMode: "Smorfia mode"
     },
+    constructorView: {
+        addButton: "Aggiungi cartella",
+        boxLabel: "Riga {{ROW}}, colonna {{COLUMN}}",
+        message: "Scegli i numeri della cartella {{CARD}}",
+        playButton: "Gioca",
+        submessage: "Servono cinque numeri per ogni riga."
+    },
     playerView: {
+        cardPrizeMessage: "Cartella {{CARD}}: {{PRIZE}}!",
+        prizeMessage: "Hai fatto {{PRIZE}}!",
+        saveButton: "Salva cartelle",
         saveModal: {
             saveMessage: "Sei sicuro di voler salvare le cartelle attuali?",
             saveSubmessage: "Eventuali cartelle già salvate verranno sovrascritte",
@@ -28,6 +44,16 @@ export const itLanguage = {
         winnerModeMessage: 'Hai davvero fatto tombola?'
     },
     commons: {
+        back: "Indietro",
+        close: "Chiudi",
+        language: "Lingua",
+        prizes: {
+            ambo: "Ambo",
+            terno: "Terno",
+            quaterna: "Quaterna",
+            cinquina: "Cinquina",
+            tombola: "Tombola"
+        },
         no: 'No',
         yes: 'Sì',
         caller: "Tenitore",
@@ -40,4 +66,4 @@ export const itLanguage = {
             endGameButton: "Sì, concludi"
         }
     }
-}
+};

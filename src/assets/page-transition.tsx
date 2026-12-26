@@ -17,39 +17,20 @@ interface TransitionProps {
   isDirectionBack?: boolean;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const PageTransition = ({ children, isDirectionBack }: TransitionProps) => {
   return (
-    <>
-      {/* <OgComponent />
-      <motion.div
-        className="slide-in"
-        initial={{ scaleY: 0 }}
-        animate={{ scaleY: 0 }}
-        exit={{ scaleY: 1 }}
-        transition={{ duration: 0.2 }}
-      />
-
-      <motion.div
-        className="slide-out"
-        initial={{ scaleY: 1 }}
-        animate={{ scaleY: 0 }}
-        exit={{ scaleY: 0 }}
-        transition={{ duration: 0.2 }}
-      /> */}
-      <motion.div
-        variants={isDirectionBack ? animationsBack : animationsForward}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        transition={{
-          duration: 0.2,
-          delay: window.location.pathname.includes("player") ? 0.3 : 0,
-        }}
-      >
-        {children}
-      </motion.div>
-    </>
+    <motion.div
+      variants={isDirectionBack ? animationsBack : animationsForward}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+      transition={{
+        duration: 0.2,
+        delay: window.location.pathname.includes("player") ? 0.3 : 0,
+      }}
+    >
+      {children}
+    </motion.div>
   );
 };
 

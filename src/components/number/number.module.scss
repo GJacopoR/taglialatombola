@@ -1,6 +1,8 @@
 .boxContainer{
-    width: 100%;
-    height: 2rem;
+    // every box has the same width, so that columns are aligned
+    flex: 1 1 0;
+    min-width: 0;
+    height: 2.25rem;
     background-color: blanchedalmond;
     border: solid 2px burlywood;
     border-radius: 3px;
@@ -11,7 +13,11 @@
 
     .label {
         z-index: 2;
-        color: dimgray;
+        // the whole box can be touched, not only the number
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        color: #3d3d3d;
         font-size: larger;
         font-weight: bold;
         font-family: 'Rubik Maps', serif;
@@ -26,10 +32,6 @@
         font-weight: bold;
         font-family: 'Rubik Maps', serif;
         position: absolute;
-    }
-
-    input {
-        display: none;
     }
 
     .checkedLabel {

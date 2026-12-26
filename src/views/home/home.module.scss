@@ -4,13 +4,6 @@
     flex-direction: column-reverse;
     align-items: center;
 
-    .link{
-        display: block;
-        width: max-content;
-        text-decoration: none;
-        color: inherit;
-    }
-    
     .button {
         height: fit-content;
         padding: 0.5rem;
@@ -34,6 +27,7 @@
                 font-size: larger;
                 font-weight: 800;
                 color: gold;
+                text-shadow: var(--brown-glow);
                 margin: 0;
             }
     

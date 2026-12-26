@@ -5,31 +5,9 @@
   box-sizing: border-box;
   height: 100vh;
   text-align: center;
-  background-image: url("../public/assets/taglialatombola_background_image.png");
+  background-image: url("./assets/images/taglialatombola_background_image.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: bottom;
   background-attachment: fixed;
 }
-
-/* .slide-in{
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background-image: url("../public/assets/tablecloth-texture-psd.gif");
-  transform-origin: bottom;
-  z-index: 10;
-}
-
-.slide-out{
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background-image: url("../public/assets/tablecloth-texture-psd.gif");
-  transform-origin: top;
-  z-index: 10;
-} */

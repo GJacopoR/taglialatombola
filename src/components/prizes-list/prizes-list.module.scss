@@ -1,0 +1,33 @@
+.prizesList{
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    margin: 0.5rem 0 0 0;
+
+    .prize{
+        background-color: bisque;
+        border: solid 2px var(--brown-border);
+        border-radius: 10px;
+        color: var(--readable-red);
+        font-family: 'Sansita', sans-serif;
+        font-size: small;
+        font-weight: 800;
+        min-height: 2.25rem;
+        padding: 0 0.35rem;
+        white-space: nowrap;
+    }
+
+    .assignedPrize{
+        background-color: var(--readable-red);
+        color: bisque;
+        text-decoration: line-through;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .prizesList .prize{
+        font-size: larger;
+        padding: 0 1rem;
+    }
+}
