@@ -2,17 +2,38 @@
 <html lang="it-IT">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/taglialatombola/assets/Taglialatombola_logo_piccolo.png" />
-    <link rel="apple-touch-icon" href="/taglialatombola/assets/Taglialatombola_logo_piccolo.png" />
-    <link rel="manifest" href="/taglialatombola/manifest.json">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)"  content="black">
-    <meta name="description" content="La tombola con la Smorfia napoletana, per chi chiama e per chi spunta.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Taglialatombola</title>
-    <script type="module" crossorigin src="/taglialatombola/assets/index-xELFqmlb.js"></script>
-    <link rel="stylesheet" crossorigin href="/taglialatombola/assets/index-DzduCsCW.css">
+    <meta name="description" content="La tombola con la Smorfia napoletana, per chi chiama e per chi spunta.">
+    <meta name="theme-color" content="#a98f75">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Taglialatombola">
+    <link rel="icon" type="image/png" href="/taglialatombola/assets/Taglialatombola_logo_piccolo.png" />
+    <link rel="apple-touch-icon" href="/taglialatombola/assets/Taglialatombola_logo_apple_180.png" />
+    <link rel="manifest" href="/taglialatombola/manifest.json">
+    <script type="module" crossorigin src="/taglialatombola/assets/index-Dr1S6xfd.js"></script>
+    <link rel="stylesheet" crossorigin href="/taglialatombola/assets/index-BiCDlH9S.css">
   <script id="vite-plugin-pwa:register-sw" src="/taglialatombola/registerSW.js"></script></head>
   <body>
-    <div id="root"></div>
+    <!-- the browser chooses the right size for the screen, from small phones to 4K televisions -->
+    <picture class="background" aria-hidden="true">
+      <source
+        media="(orientation: landscape)"
+        sizes="max(100vw, 178vh)"
+        srcset="/taglialatombola/assets/landscape-1280-CE3f9jVF.webp 1280w, /taglialatombola/assets/landscape-1920-CL3TaEyn.webp 1920w, /taglialatombola/assets/landscape-2560-CNC701CX.webp 2560w, /taglialatombola/assets/landscape-3840-DDqNBHh5.webp 3840w"
+      />
+      <img
+        alt=""
+        decoding="async"
+        fetchpriority="high"
+        sizes="max(100vw, 61vh)"
+        src="/taglialatombola/assets/portrait-750-yIM-7FPQ.webp"
+        srcset="/taglialatombola/assets/portrait-480-DCkJbdFT.webp 480w, /taglialatombola/assets/portrait-750-yIM-7FPQ.webp 750w, /taglialatombola/assets/portrait-1125-D_6Xlf3d.webp 1125w, /taglialatombola/assets/portrait-1640-DZiYs0MJ.webp 1640w"
+      />
+    </picture>
+
+    <!-- the title is shown right away, then the app takes its place -->
+    <div id="root"><h1 class="title">Taglialatombola</h1></div>
   </body>
 </html>
