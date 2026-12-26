@@ -14,6 +14,22 @@ Per usare l'app senza connessione, apritela una prima volta quando siete collega
 - Toccate un **premio** quando viene assegnato; toccatelo di nuovo per correggere.
 - **Fine partita** azzera numeri e premi.
 
+## Sulla TV
+
+Dalla pagina del tenitore toccate l'icona della televisione. Ci sono tre modi per arrivarci:
+
+- **Telefono o tablet:** trasmettete lo schermo alla TV (AirPlay, Chromecast o Smart View) e tenetelo in orizzontale.
+- **Computer collegato alla TV:** aprite l'app in due finestre. Una resta sulla pagina del tenitore, l'altra va in modalità TV sullo schermo grande e la segue da sola.
+- **Browser della TV:** aprite l'app lì e usate il telecomando. Destra e sinistra scelgono il pulsante, OK lo preme.
+
+Dopo qualche secondo i comandi spariscono: basta premere un tasto per farli tornare.
+
+## Cartelle di carta
+
+Dalla home, **Cartelle di carta**: scegliete quanti fogli e se volete sei cartelle per foglio o tre più grandi, poi **Stampa**. Per avere un PDF scegliete "Salva come PDF" nella finestra di stampa; su iPhone aprite l'anteprima e toccate Condividi.
+
+Ogni foglio da sei cartelle contiene tutti i novanta numeri.
+
 ## Giocatore
 
 - **Nuove cartelle** ne crea da una a sei.
@@ -24,6 +40,8 @@ Per usare l'app senza connessione, apritela una prima volta quando siete collega
 ## Domande frequenti
 
 **Ho chiuso l'app per sbaglio, ho perso la partita?** No, riapritela e scegliete "Vai alla partita".
+
+**I numeri sono piccoli.** Ruotate il telefono: con poche cartelle diventano molto più grandi.
 
 **Non sento la voce.** La voce è quella del dispositivo: controllate il volume e che sia installata una voce italiana. Il significato resta comunque scritto sullo schermo.
 

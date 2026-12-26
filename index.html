@@ -2,16 +2,37 @@
 <html lang="it-IT">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="%BASE_URL%assets/Taglialatombola_logo_piccolo.png" />
-    <link rel="apple-touch-icon" href="%BASE_URL%assets/Taglialatombola_logo_piccolo.png" />
-    <link rel="manifest" href="%BASE_URL%manifest.json">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)"  content="black">
-    <meta name="description" content="La tombola con la Smorfia napoletana, per chi chiama e per chi spunta.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Taglialatombola</title>
+    <meta name="description" content="La tombola con la Smorfia napoletana, per chi chiama e per chi spunta.">
+    <meta name="theme-color" content="#a98f75">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Taglialatombola">
+    <link rel="icon" type="image/png" href="%BASE_URL%assets/Taglialatombola_logo_piccolo.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%assets/Taglialatombola_logo_apple_180.png" />
+    <link rel="manifest" href="%BASE_URL%manifest.json">
   </head>
   <body>
-    <div id="root"></div>
+    <!-- the browser chooses the right size for the screen, from small phones to 4K televisions -->
+    <picture class="background" aria-hidden="true">
+      <source
+        media="(orientation: landscape)"
+        sizes="max(100vw, 178vh)"
+        srcset="/src/assets/images/background/landscape-1280.webp 1280w, /src/assets/images/background/landscape-1920.webp 1920w, /src/assets/images/background/landscape-2560.webp 2560w, /src/assets/images/background/landscape-3840.webp 3840w"
+      />
+      <img
+        alt=""
+        decoding="async"
+        fetchpriority="high"
+        sizes="max(100vw, 61vh)"
+        src="/src/assets/images/background/portrait-750.webp"
+        srcset="/src/assets/images/background/portrait-480.webp 480w, /src/assets/images/background/portrait-750.webp 750w, /src/assets/images/background/portrait-1125.webp 1125w, /src/assets/images/background/portrait-1640.webp 1640w"
+      />
+    </picture>
+
+    <!-- the title is shown right away, then the app takes its place -->
+    <div id="root"><h1 class="title">Taglialatombola</h1></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

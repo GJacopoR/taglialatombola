@@ -1,3 +1,38 @@
+/* the letters of the title are apart and inside this file, so that it can be shown at once in its final look */
+@font-face {
+  font-family: 'Rubik Maps';
+  font-display: swap;
+  src: url("./assets/fonts/rubik-maps.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Rubik Maps';
+  font-display: block;
+  src: url("./assets/fonts/rubik-maps-title.woff2?inline") format("woff2");
+  unicode-range: U+54, U+61, U+62, U+67, U+69, U+6C, U+6D, U+6F, U+74;
+}
+
+/* same shapes of Rubik Maps but solid, only for the numbers that have to be read at a glance */
+@font-face {
+  font-family: 'Rubik Numbers';
+  font-display: swap;
+  src: url("./assets/fonts/rubik-numbers.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Sansita';
+  font-display: swap;
+  font-weight: 400;
+  src: url("./assets/fonts/sansita-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Sansita';
+  font-display: swap;
+  font-weight: 800;
+  src: url("./assets/fonts/sansita-800.woff2") format("woff2");
+}
+
 :root {
   /* font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif; */
   font-family: serif;
@@ -6,27 +41,78 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #a98f75;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   
   --brown-border: #956d50;
   /* the same red of the buttons, darkened enough to be read when the text is small */
   --readable-red: #b30000;
-  --light-glow: 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7, 0 0 4px #eecaa7;
-  --brown-glow: 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321;
+  --number-color: #2e2e2e;
+  /* a sharp ring with a bit of glow: Safari almost ignores many glows one over the other */
+  --light-glow: 2px 0 0 #eecaa7, -2px 0 0 #eecaa7, 0 2px 0 #eecaa7, 0 -2px 0 #eecaa7, 1.4px 1.4px 0 #eecaa7, -1.4px 1.4px 0 #eecaa7, 1.4px -1.4px 0 #eecaa7, -1.4px -1.4px 0 #eecaa7, 0 0 5px #eecaa7, 0 0 5px #eecaa7;
+  --brown-glow: 2px 0 0 #654321, -2px 0 0 #654321, 0 2px 0 #654321, 0 -2px 0 #654321, 1.4px 1.4px 0 #654321, -1.4px 1.4px 0 #654321, 1.4px -1.4px 0 #654321, -1.4px -1.4px 0 #654321, 0 0 5px #654321, 0 0 5px #654321;
+
+  /* the visible height: on phones it changes when the browser bars come and go, older ones only know vh */
+  --screen-height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --screen-height: 100dvh;
+  }
 }
 
 body {
   margin: 0;
+  overscroll-behavior: none;
+}
+
+/* a layer apart, because a fixed background-image is slow on Android and doesn't work on iPhone */
+.background img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+  z-index: -1;
+}
+
+.title {
+  color: red;
+  font-family: 'Rubik Maps', serif;
+  letter-spacing: 2px;
+  display: flex;
+  justify-content: center;
+  text-shadow: var(--light-glow);
+}
+
+/* no zoom on double tap and no text selection while playing fast */
+button, select, label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 :focus-visible {
   outline: solid 3px darkred;
   outline-offset: 2px;
+}
+
+/* the focus goes to the whole window only to be read, there is nothing to point out */
+[role="dialog"]:focus-visible {
+  outline: none;
 }
 
 /* only for screen readers */
@@ -42,12 +128,26 @@ body {
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
-    background-color: #ffffff;
   }
   a:hover {
     color: #747bff;
   }
   button {
     background-color: #f9f9f9;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  :root {
+    background: none;
+  }
+
+  .background {
+    display: none;
   }
 }

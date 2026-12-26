@@ -8,11 +8,17 @@ import SaveCardsModal from "../../components/save-cards-modal";
 import RestartModal from "../../components/restart-modal";
 import PrizeMessage from "../../components/prize-message";
 import { SMALL_DESKTOP_MIN_WIDTH } from "../../App";
-import Fireworks, { FireworksOptions } from "@fireworks-js/react";
+import type { FireworksOptions } from "@fireworks-js/react";
+import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 
+// only who wins needs them
+const Fireworks = lazy(() => import("@fireworks-js/react"));
+
 interface PlayerViewProps {
+  cardsContainerRef: React.RefObject<HTMLElement>;
   cardsStructure: player.PlayerNumber[][][];
+  cardsStyle: React.CSSProperties;
   fireworksOptions: FireworksOptions;
   isMotionReduced: boolean;
   onRestartClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
@@ -23,7 +29,9 @@ interface PlayerViewProps {
 }
 
 function PlayerView({
+  cardsContainerRef,
   cardsStructure,
+  cardsStyle,
   fireworksOptions,
   isMotionReduced,
   onRestartClick,
@@ -79,45 +87,37 @@ function PlayerView({
 
         <main className={classes.bodyContainer}>
           {isTombola && !isMotionReduced && (
-            <Fireworks options={fireworksOptions} className={classes.fireworks} />
+            <Suspense fallback={null}>
+              <Fireworks options={fireworksOptions} className={classes.fireworks} />
+            </Suspense>
           )}
 
-          <section
-            className={`${classes.cardsContainer} ${
-              cardsStructure.length === 1 && classes.singleCardContainer
-            }`}
-          >
-            {cardsStructure.map((cardStructure, i) =>
-              isWinnerMode && winningCard === i ? (
+          <section className={classes.cardsContainer} ref={cardsContainerRef}>
+            <div className={classes.cards} style={cardsStyle}>
+              {cardsStructure.map((cardStructure, i) => (
                 <div className={classes.cardContainer} key={i + "_player_card"}>
                   <Card cardStructure={cardStructure} />
 
-                  <div
-                    className={
-                      i === cardsStructure.length - 1
-                        ? classes.isWinnerModeReversedContainer
-                        : classes.isWinnerModeContainer
-                    }
-                  >
-                    <p className={classes.isWinnerModeQuestion}>
-                      {t("playerView.winnerModeMessage")}
-                    </p>
-                    <Button
-                      label={t("commons.yes")}
-                      className={classes.isWinnerModeButtons}
-                      onClick={setIsTombola}
-                    />
-                    <Button
-                      label={t("commons.no")}
-                      className={classes.isWinnerModeButtons}
-                      onClick={setIsNotTombola}
-                    />
-                  </div>
+                  {isWinnerMode && winningCard === i && (
+                    <div className={classes.isWinnerModeContainer}>
+                      <p className={classes.isWinnerModeQuestion}>
+                        {t("playerView.winnerModeMessage")}
+                      </p>
+                      <Button
+                        label={t("commons.yes")}
+                        className={classes.isWinnerModeButtons}
+                        onClick={setIsTombola}
+                      />
+                      <Button
+                        label={t("commons.no")}
+                        className={classes.isWinnerModeButtons}
+                        onClick={setIsNotTombola}
+                      />
+                    </div>
+                  )}
                 </div>
-              ) : (
-                <Card key={i + "_player_card"} cardStructure={cardStructure} />
-              )
-            )}
+              ))}
+            </div>
           </section>
 
           <Button

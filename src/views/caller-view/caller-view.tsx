@@ -25,6 +25,7 @@ interface CallerViewProps {
   onRepeatClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onRestartClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onSmorfiaSwitchClick: () => void;
+  onTvClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 function CallerView({
@@ -42,6 +43,7 @@ function CallerView({
   onRepeatClick,
   onRestartClick,
   onSmorfiaSwitchClick,
+  onTvClick,
 }: CallerViewProps) {
   const { t } = useTranslation();
 
@@ -59,6 +61,17 @@ function CallerView({
       <section className={classes.callerSection}>
         <nav>
           <BackButton />
+
+          <Button
+            ariaLabel={t("callerView.tvMode")}
+            className={classes.tvButton}
+            onClick={onTvClick}
+            children={
+              <svg aria-hidden="true" fill="none" stroke="#ff0000" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24">
+                <path d="M3 7h18v12H3zM8 3l4 4 4-4" />
+              </svg>
+            }
+          />
 
           <div className={classes.autoMode}>
             <SliderButton

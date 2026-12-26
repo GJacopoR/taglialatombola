@@ -58,7 +58,7 @@
             letter-spacing: 2px;
             // text-shadow: -2px -2px 0 #654321, 2px -2px 0 #654321, -2px 2px 0 #654321, 2px 2px 0 #654321;
 
-            text-shadow: 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321, 0 0 4px #654321;
+            text-shadow: var(--brown-glow);
 
             // stroke: solid 1px black;
             // -webkit-text-stroke: 1px brown;

@@ -1,5 +1,6 @@
 .bodyContainer {
-    height: 75vh;
+    // the title is above, everything else goes down where the thumbs are
+    min-height: calc(var(--screen-height) - 9rem);
     display: flex;
     flex-direction: column-reverse;
     align-items: center;

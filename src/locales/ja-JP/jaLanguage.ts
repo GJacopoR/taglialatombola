@@ -2,6 +2,7 @@ import { itLanguage } from "../it-IT/itLanguage";
 
 export const jaLanguage = {
     home: {
+        printButton: "紙のカード \n (印刷用)",
         callerButton: "呼び出し役 \n (読み上げる人)",
         playerButton: "プレイヤー \n (印をつける人)",
         ongoingGameMessage: "現在、{{PLAYER_TYPE}} ゲームが進行中です。",
@@ -21,11 +22,14 @@ export const jaLanguage = {
         autoInterval: "番号の間隔（秒）",
         autoMode: "自動",
         called: "呼ばれました",
+        fullScreen: "全画面",
         history: "呼ばれた番号",
         lastNumber: "最後に呼ばれた番号",
         callButton: "読み上げる",
         repeatButton: "繰り返す",
-        smorfiaMode: "スモルフィアモード"
+        previousNumbers: "前の番号",
+        smorfiaMode: "スモルフィアモード",
+        tvMode: "テレビモード"
     },
     constructorView: {
         addButton: "カードを追加",
@@ -33,6 +37,14 @@ export const jaLanguage = {
         message: "カード{{CARD}}の番号を選んでください",
         playButton: "プレイ",
         submessage: "各行に5つの番号が必要です。"
+    },
+    printView: {
+        cardsPerSheet: "1枚あたりのカード",
+        changeButton: "番号を変える",
+        printButton: "印刷",
+        sheet: "{{SHEET}}枚目",
+        sheets: "枚数",
+        submessage: "印刷画面からPDFとして保存することもできます。"
     },
     playerView: {
         cardPrizeMessage: "カード{{CARD}}：{{PRIZE}}！",

@@ -4,7 +4,9 @@ import PlayerViewComponent from "./player-view";
 import * as modal from "../../slice/modal-slice";
 import { useEffect } from "react";
 import { NavigateFunction, useNavigate } from "react-router-dom";
-import { FireworksOptions } from "@fireworks-js/react";
+import type { FireworksOptions } from "@fireworks-js/react";
+import { CARDS_GAP, getCardsLayout } from "../../assets/cards-layout";
+import { useElementSize } from "../../assets/useElementSize";
 
 // who asked the device for less motion doesn't get the fireworks
 const isMotionReduced: boolean = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -70,6 +72,18 @@ function PlayerView() {
 
   const winnerMode: player.WinnerMode = useAppSelector(player.selectWinnerMode);
 
+  const [cardsContainerRef, { height, width }] = useElementSize<HTMLElement>();
+  const layout = getCardsLayout(cardsStructure.length, width, height);
+
+  const cardsStyle = {
+    "--box-height": `${layout.boxHeight}px`,
+    "--box-width": `${layout.boxWidth}px`,
+    "--circle-size": `${Math.min(layout.boxHeight, layout.boxWidth)}px`,
+    "--number-size": `${layout.fontSize}px`,
+    gap: CARDS_GAP,
+    gridTemplateColumns: `repeat(${layout.columns}, max-content)`,
+  } as React.CSSProperties;
+
   useEffect(() => {
     cardsStructure[0][0].length || navigate("/", { replace: true });
   }, [cardsStructure, navigate]);
@@ -94,7 +108,9 @@ function PlayerView() {
 
   return (
     <PlayerViewComponent
+      cardsContainerRef={cardsContainerRef}
       cardsStructure={cardsStructure}
+      cardsStyle={cardsStyle}
       fireworksOptions={fireworksOptions}
       isMotionReduced={isMotionReduced}
       onRestartClick={handleRestartModalOpen}

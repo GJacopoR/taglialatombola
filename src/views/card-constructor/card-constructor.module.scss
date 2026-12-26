@@ -33,10 +33,9 @@
                 background-color: blanchedalmond;
                 border: solid 2px burlywood;
                 border-radius: 3px;
-                color: #3d3d3d;
-                font-family: 'Rubik Maps', serif;
-                font-size: larger;
-                font-weight: bold;
+                color: var(--number-color);
+                font-family: 'Rubik Numbers', sans-serif;
+                font-size: 1.25rem;
                 padding: 0;
                 text-align: center;
                 text-align-last: center;

@@ -1,5 +1,6 @@
 export const itLanguage = {
     home: {
+        printButton: "Cartelle di carta \n (da stampare)",
         callerButton: "Tenitore \n (chi chiama)",
         playerButton: "Giocatore \n (chi spunta)",
         ongoingGameMessage: "C'è una partita {{PLAYER_TYPE}} attualmente in corso.",
@@ -19,11 +20,14 @@ export const itLanguage = {
         autoInterval: "Secondi tra un numero e l'altro",
         autoMode: "Auto",
         called: "estratto",
+        fullScreen: "Schermo intero",
         history: "Numeri estratti",
         lastNumber: "Ultimo numero estratto",
         callButton: "Chiama",
         repeatButton: "Ripeti",
-        smorfiaMode: "Smorfia mode"
+        previousNumbers: "Numeri precedenti",
+        smorfiaMode: "Smorfia mode",
+        tvMode: "Modalità TV"
     },
     constructorView: {
         addButton: "Aggiungi cartella",
@@ -31,6 +35,14 @@ export const itLanguage = {
         message: "Scegli i numeri della cartella {{CARD}}",
         playButton: "Gioca",
         submessage: "Servono cinque numeri per ogni riga."
+    },
+    printView: {
+        cardsPerSheet: "Cartelle per foglio",
+        changeButton: "Cambia numeri",
+        printButton: "Stampa",
+        sheet: "Foglio {{SHEET}}",
+        sheets: "Fogli",
+        submessage: "Nella finestra di stampa puoi anche salvare in PDF."
     },
     playerView: {
         cardPrizeMessage: "Cartella {{CARD}}: {{PRIZE}}!",

@@ -2,6 +2,7 @@ import { itLanguage } from "../it-IT/itLanguage";
 
 export const enLanguage = {
     home: {
+        printButton: "Paper cards \n (to print)",
         callerButton: "Caller \n (who calls)",
         playerButton: "Player \n (who checks)",
         ongoingGameMessage: "There is a {{PLAYER_TYPE}} game currently in progress.",
@@ -21,11 +22,14 @@ export const enLanguage = {
         autoInterval: "Seconds between numbers",
         autoMode: "Auto",
         called: "called",
+        fullScreen: "Full screen",
         history: "Called numbers",
         lastNumber: "Last called number",
         callButton: "Call",
         repeatButton: "Repeat",
-        smorfiaMode: "Smorfia Mode"
+        previousNumbers: "Previous numbers",
+        smorfiaMode: "Smorfia Mode",
+        tvMode: "TV mode"
     },
     constructorView: {
         addButton: "Add card",
@@ -33,6 +37,14 @@ export const enLanguage = {
         message: "Choose the numbers of card {{CARD}}",
         playButton: "Play",
         submessage: "Each row needs five numbers."
+    },
+    printView: {
+        cardsPerSheet: "Cards per sheet",
+        changeButton: "Change numbers",
+        printButton: "Print",
+        sheet: "Sheet {{SHEET}}",
+        sheets: "Sheets",
+        submessage: "In the print window you can also save a PDF."
     },
     playerView: {
         cardPrizeMessage: "Card {{CARD}}: {{PRIZE}}!",

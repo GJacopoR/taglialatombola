@@ -1,5 +1,32 @@
 # Novità
 
+## 1.2.0
+
+### Aggiunto
+
+- **Modalità TV:** numero gigante, significato, ultimi numeri e tabellone a tutto schermo. Si usa col telecomando e i comandi spariscono quando nessuno li tocca.
+- Due finestre sullo stesso dispositivo mostrano la stessa partita: i comandi sul computer, il tabellone sulla TV. Parla solo quella da cui si chiama.
+- **Cartelle di carta:** fogli A4 con sei cartelle o tre più grandi, da stampare o salvare in PDF, con lo stile dell'app.
+- Lo schermo resta acceso mentre si chiamano i numeri, dove il dispositivo lo permette.
+
+### Migliorato
+
+- Le cartelle prendono tutto lo spazio libero: l'app sceglie da sola la disposizione con i numeri più grandi, anche ruotando il telefono.
+- Numeri pieni e più grandi su cartelle e tabellone. I numeri usciti riempiono tutta la casella del tabellone.
+- Sfondo ridisegnato in alta definizione, a tutto schermo e in otto misure: ogni dispositivo scarica solo la sua, da 13 a 74 KB invece di 207.
+- La home compare subito; pagine e immagini restanti si caricano appena dopo.
+
+### Compatibilità
+
+- Il doppio tocco per togliere un numero è riconosciuto anche su iPhone, senza ingrandire la pagina.
+- Rispettati notch, barre del browser e telefono in orizzontale.
+- Contorno dei testi uguale su Safari, che prima lo mostrava appena.
+- Codice adatto a browser meno recenti, come quelli delle TV.
+
+### Rimosso
+
+- Le immagini non utilizzate.
+
 ## 1.1.0
 
 ### Aggiunto
