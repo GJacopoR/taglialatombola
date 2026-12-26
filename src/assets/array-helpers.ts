@@ -1,5 +1,4 @@
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function shuffle(array: any[]) {
+export function shuffle<T>(array: T[]): T[] {
     let currentIndex = array.length, randomIndex;
 
     // While there remain elements to shuffle.

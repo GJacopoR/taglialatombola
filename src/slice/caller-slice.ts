@@ -36,9 +36,11 @@ export const callerSlice = createSlice({
   initialState,
   reducers: {
     extract: (state) => {
-      const position = Math.floor(Math.random() * (state.repository.length + 1));
+      if (!state.repository.length) return;
+
+      const position = Math.floor(Math.random() * state.repository.length);
       const extracted: TombolaNumber = state.repository.splice(position, 1)[0];
-      extracted && state.history.push(extracted);
+      state.history.push(extracted);
       state.isCallerGameOngoing = true;
     },
 
