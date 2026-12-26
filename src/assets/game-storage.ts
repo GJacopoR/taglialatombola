@@ -1,4 +1,4 @@
-import type { CallerSlice } from "../slice/caller-slice";
+import type { CallerSlice, SavedCaller } from "../slice/caller-slice";
 import type { PlayerNumber, PlayerSlice } from "../slice/player-slice";
 import { areCardsValid } from "./card-generator";
 import { Prize, PRIZES } from "./prizes";
@@ -18,7 +18,7 @@ export const saveCaller = ({ assignedPrizes, history, isSmorfiaMode }: CallerSli
     isSmorfiaMode,
   });
 
-export const loadCaller = (): CallerSlice | undefined => {
+export const loadCaller = (): SavedCaller | undefined => {
   const saved: unknown = getStoredValue(STORAGE_KEYS.caller);
 
   if (!isObject(saved) || !Array.isArray(saved.calledNumbers)) return undefined;

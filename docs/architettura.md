@@ -6,11 +6,10 @@ App a pagina singola in React e TypeScript, senza server. Lo stato sta in Redux 
 src/
   assets/       regole del gioco, salvataggi, voce, immagini, Smorfia
   components/   elementi riutilizzati
-  views/        una cartella per pagina: home, caller-view, player-view, card-constructor
+  views/        una cartella per pagina: home, caller-view, tv-view, player-view, card-constructor, print-view
   slice/        stato: caller, player, modal
   locales/      testi nelle quattro lingue
 public/         manifest, icone e screenshot
-resources/      immagini tenute da parte, non pubblicate
 ```
 
 ## Convenzioni
@@ -29,9 +28,20 @@ resources/      immagini tenute da parte, non pubblicate
 
 `src/store.ts` salva a ogni cambiamento e ricarica all'avvio. Quello che arriva dal browser viene sempre controllato prima di essere usato (`src/assets/game-storage.ts`).
 
+Due finestre aperte sullo stesso dispositivo restano allineate: quando una salva, l'altra riceve l'evento `storage` e aggiorna `caller`. La chiamata automatica e la voce restano invece della finestra che le ha avviate.
+
+## Schermo e immagini
+
+- Lo sfondo è un'immagine vera in `index.html`, non un `background-image`: il browser sceglie da solo la misura giusta tra otto e la carica per prima.
+- Il titolo è già scritto in `index.html`, con le sue lettere incluse nel foglio di stile: compare prima ancora che parta l'app.
+- La home è nel file principale. Le altre pagine sono file separati, caricati da `src/views/index.ts` appena il browser è libero.
+- `src/assets/cards-layout.ts` prova tutte le disposizioni delle cartelle nello spazio libero e tiene quella con i numeri più grandi. Sotto i 36 px di altezza le caselle non si rimpiccioliscono più: scorre solo la zona delle cartelle.
+- `Rubik Numbers` è la versione piena di Rubik Maps, ridotta alle sole cifre. Va usata per ogni numero da leggere al volo.
+- I contorni dei testi usano `--light-glow` e `--brown-glow`: aloni sovrapposti a mano su Safari quasi non si vedono.
+
 ## Voce
 
-`src/assets/speech-helpers.ts` usa la sintesi vocale del dispositivo. Ogni chiamata interrompe la precedente. Numero e significato sono letti nella lingua scelta, la Smorfia in italiano.
+La logica della chiamata è in `src/assets/useCaller.tsx`, comune a tenitore e TV. `src/assets/speech-helpers.ts` usa la sintesi vocale del dispositivo. Ogni chiamata interrompe la precedente. Numero e significato sono letti nella lingua scelta, la Smorfia in italiano.
 
 ## Pubblicazione
 

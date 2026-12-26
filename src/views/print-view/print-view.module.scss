@@ -1,0 +1,158 @@
+.printContainer{
+    // smaller than an A4, because every browser leaves its own margins.
+    // On the screen it's scaled to fit, on paper a millimeter is a real one
+    --mm: calc(min(100vw - 2rem, 46rem) / 186);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .controls{
+        width: 100%;
+        max-width: 46rem;
+
+        .options{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem 1.5rem;
+            margin: 0.5rem 0;
+
+            label{
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                color: var(--readable-red);
+                font-family: 'Sansita', sans-serif;
+                font-size: larger;
+                font-weight: 800;
+                text-shadow: var(--light-glow);
+            }
+
+            select{
+                background-color: bisque;
+                border: solid 3px var(--brown-border);
+                border-radius: 10px;
+                color: var(--readable-red);
+                font-family: 'Sansita', sans-serif;
+                font-size: larger;
+                font-weight: 800;
+                height: 2.75rem;
+                min-width: 4rem;
+            }
+        }
+
+        .help{
+            margin: 0.25rem 0 1rem 0;
+            color: var(--readable-red);
+            font-family: 'Sansita', sans-serif;
+            font-weight: 800;
+            text-shadow: var(--light-glow);
+        }
+    }
+
+    .sheet{
+        box-sizing: border-box;
+        // odd multiples of half a square, so that the frame has red corners on every side
+        width: calc(var(--mm) * 186);
+        height: calc(var(--mm) * 270);
+        margin-bottom: 1rem;
+        padding: calc(var(--mm) * 6);
+        // the tablecloth is the frame of the sheet
+        background-image: url("../../assets/images/tovaglia.svg");
+        background-size: calc(var(--mm) * 12) calc(var(--mm) * 12);
+        // without this browsers don't print the colors
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+
+        .sheetBody{
+            box-sizing: border-box;
+            height: 100%;
+            padding: calc(var(--mm) * 3) calc(var(--mm) * 4);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #ffffff;
+        }
+
+        .header{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: calc(var(--mm) * 14);
+
+            & img{
+                height: calc(var(--mm) * 14);
+            }
+
+            & h2{
+                margin: 0;
+                color: red;
+                font-family: 'Rubik Maps', serif;
+                font-size: calc(var(--mm) * 9);
+                font-weight: normal;
+                letter-spacing: calc(var(--mm) * 0.5);
+                line-height: 1;
+            }
+
+            & span{
+                color: var(--readable-red);
+                font-family: 'Sansita', sans-serif;
+                font-size: calc(var(--mm) * 4);
+                font-weight: 800;
+            }
+        }
+
+        .card{
+            background-color: burlywood;
+            border: solid calc(var(--mm) * 0.6) var(--brown-border);
+            border-radius: calc(var(--mm) * 1.5);
+            overflow: hidden;
+
+            .cardRow{
+                display: flex;
+
+                .box{
+                    box-sizing: border-box;
+                    flex: 1 1 0;
+                    height: calc(var(--mm) * 11.8);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background-color: blanchedalmond;
+                    border: solid calc(var(--mm) * 0.4) burlywood;
+                    color: var(--number-color);
+                    font-family: 'Rubik Numbers', sans-serif;
+                    font-size: calc(var(--mm) * 8.6);
+                    line-height: 1;
+                }
+            }
+        }
+    }
+
+    .largeCardsSheet .card .cardRow .box{
+        height: calc(var(--mm) * 23.5);
+        font-size: calc(var(--mm) * 11.5);
+    }
+}
+
+@media print {
+    .printContainer{
+        --mm: 1mm;
+
+        .controls{
+            display: none;
+        }
+
+        .sheet{
+            margin: 0 auto;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .sheet:not(:last-child){
+            break-after: page;
+            page-break-after: always;
+        }
+    }
+}

@@ -5,8 +5,7 @@ import PageTransition from "../../assets/page-transition";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import LanguageSelector from "src/components/language-selector";
-import { lazy, LazyExoticComponent, Suspense } from "react";
-import Loader from "src/components/loader";
+import Header from "src/components/header";
 
 interface HomeComponentProps {
   isCallerGameOngoing: boolean;
@@ -16,9 +15,8 @@ interface HomeComponentProps {
   onEndPlayerGame: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onGameReturn: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onModalOpen: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onPrintStart: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
-
-const Header: LazyExoticComponent<() => JSX.Element> = lazy(() => import("src/components/header"));
 
 function Home({
   isCallerGameOngoing,
@@ -28,6 +26,7 @@ function Home({
   onEndPlayerGame,
   onGameReturn,
   onModalOpen,
+  onPrintStart,
 }: HomeComponentProps): JSX.Element {
   const { t } = useTranslation();
 
@@ -35,9 +34,7 @@ function Home({
     <PageTransition>
       <main>
         <header>
-          <Suspense fallback={<Loader />}>
-            <Header />
-          </Suspense>
+          <Header />
         </header>
 
         <div className={classes.bodyContainer}>
@@ -55,6 +52,12 @@ function Home({
                 disabled={isCallerGameOngoing || isPlayerGameOngoing}
                 label={t("home.playerButton")}
                 onClick={onModalOpen}
+              />
+
+              <Button
+                className={classes.button}
+                label={t("home.printButton")}
+                onClick={onPrintStart}
               />
             </section>
 

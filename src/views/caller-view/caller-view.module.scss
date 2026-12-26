@@ -1,4 +1,9 @@
 .callerSection{
+    // the board takes the height left by the other elements, that together need about 37rem
+    --caller-box-width: min(8.6vw, 3.5rem);
+    --caller-box-height: clamp(1.35rem, calc((var(--screen-height) - 37rem) / 9), 2.5rem);
+    --caller-number-size: min(1.05rem, calc(var(--caller-box-height) * 0.72));
+
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -9,6 +14,21 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+
+        .tvButton{
+            width: 3.5rem;
+            height: 3.5rem;
+            margin: 0;
+            padding: 0;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            & svg{
+                width: 1.75rem;
+            }
+        }
 
         .autoMode{
             display: flex;
@@ -123,8 +143,12 @@
     }
 }
 
-@media screen and (min-width: 1024px){
+@media screen and (min-width: 1024px), (orientation: landscape) and (max-height: 500px){
     .callerSection{
+        --caller-box-width: 4.8vw;
+        --caller-box-height: clamp(2rem, calc((var(--screen-height) - 23rem) / 9), 5rem);
+        --caller-number-size: min(2.2vw, calc(var(--caller-box-height) * 0.62));
+
         .historyList {
             -ms-overflow-style: none;
             scrollbar-width: none;
@@ -146,9 +170,10 @@
     
             .lastExtractedNumber {
                 border-width: 12px;
-                font-size: 15rem;
-                height: 20rem;
-                width: 20rem;
+                font-size: min(22vw, 40vh);
+                height: min(32vw, 58vh);
+                width: min(32vw, 58vh);
+                line-height: 1;
             }
 
             .lastExtractedMeaning{
@@ -158,7 +183,7 @@
             }
     
             .lowerBodyContainer {
-                width: 45%;
+                width: auto;
     
                 .buttonsContainer{
                     width: 100%;
@@ -167,4 +192,21 @@
         }
     }
     
+}
+
+// phones held horizontally: the desktop layout, but lower
+@media screen and (orientation: landscape) and (max-height: 500px){
+    .callerSection{
+        --caller-box-width: 5vw;
+        --caller-box-height: 1.35rem;
+        --caller-number-size: 1.05rem;
+
+        .historyList{
+            padding: 0;
+        }
+
+        .bodyContainer .lastExtractedNumber{
+            border-width: 6px;
+        }
+    }
 }

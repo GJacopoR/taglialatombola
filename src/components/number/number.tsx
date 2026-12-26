@@ -8,25 +8,14 @@ interface NumberProps extends PlayerNumber {
 
 function Number({ checked, onClick, onDoubleClick, value }: NumberProps) {
   return (
-    <div className={classes.boxContainer}>
-      <button
-        aria-pressed={checked}
-        className={`${classes.label} ${checked && classes.checkedLabel}`}
-        onClick={onClick}
-        onDoubleClick={onDoubleClick}
-      >
-        {value}
-      </button>
-
-      <span
-        aria-hidden="true"
-        className={`${classes.fakeLabel} ${
-          checked && classes.checkedFakeLabel
-        }`}
-      >
-        {value}
-      </span>
-    </div>
+    <button
+      aria-pressed={checked}
+      className={`${classes.box} ${checked && classes.checkedBox}`}
+      onClick={onClick}
+      onDoubleClick={onDoubleClick}
+    >
+      <span>{value}</span>
+    </button>
   );
 }
 

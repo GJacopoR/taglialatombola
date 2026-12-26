@@ -2,6 +2,7 @@ import { itLanguage } from "../it-IT/itLanguage";
 
 export const esLanguage = {
     home: {
+        printButton: "Tarjetas de papel \n (para imprimir)",
         callerButton: "Cantador \n (quien canta)",
         playerButton: "Jugador \n (quien marca)",
         ongoingGameMessage: "Hay una partida de {{PLAYER_TYPE}} en curso.",
@@ -21,11 +22,14 @@ export const esLanguage = {
         autoInterval: "Segundos entre números",
         autoMode: "Auto",
         called: "sacado",
+        fullScreen: "Pantalla completa",
         history: "Números sacados",
         lastNumber: "Último número sacado",
         callButton: "Sacar",
         repeatButton: "Repetir",
-        smorfiaMode: "Modo Smorfia"
+        previousNumbers: "Números anteriores",
+        smorfiaMode: "Modo Smorfia",
+        tvMode: "Modo TV"
     },
     constructorView: {
         addButton: "Añadir tarjeta",
@@ -33,6 +37,14 @@ export const esLanguage = {
         message: "Elige los números de la tarjeta {{CARD}}",
         playButton: "Jugar",
         submessage: "Cada fila necesita cinco números."
+    },
+    printView: {
+        cardsPerSheet: "Tarjetas por hoja",
+        changeButton: "Cambiar números",
+        printButton: "Imprimir",
+        sheet: "Hoja {{SHEET}}",
+        sheets: "Hojas",
+        submessage: "En la ventana de impresión también puedes guardar un PDF."
     },
     playerView: {
         cardPrizeMessage: "Tarjeta {{CARD}}: ¡{{PRIZE}}!",

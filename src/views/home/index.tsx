@@ -22,6 +22,10 @@ function Home() {
     navigate("/caller");
   };
 
+  const handlePrintStart = (): void => {
+    navigate("/print");
+  };
+
   const handleEndCallerGame = (): void => {
     dispatch(caller.restart());
   };
@@ -47,6 +51,7 @@ function Home() {
       onEndPlayerGame={handleEndPlayerGame}
       onGameReturn={handleGameReturn}
       onModalOpen={handleModalOpen}
+      onPrintStart={handlePrintStart}
     />
   );
 }

@@ -7,29 +7,22 @@ Prima di vendere l'app ogni riga deve avere un'origine certa.
 | File | Origine | Stato |
 | --- | --- | --- |
 | `src/assets/images/tovaglia.svg` | disegnata per l'app | a posto |
-| `src/assets/images/taglialatombola_background_image.png` | da indicare | **da confermare** |
-| `src/assets/images/Panariello.png` | da indicare | **da confermare** |
+| `src/assets/images/background/*.webp` | rielaborazione dello sfondo originale: venature originali, crepe ricalcate, telo ridisegnato | **origine dello sfondo da confermare** |
+| `src/assets/images/panariello.webp` | da indicare | **da confermare** |
 | `public/assets/Taglialatombola_logo_*.png` | da indicare | **da confermare** |
 | Icone nei pulsanti (indietro, dischetto, fine partita, avviso) | SVG Repo | **licenza delle singole icone da verificare** |
 
-## Immagini tenute da parte
-
-Sono in `resources/unused`, non vengono usate né pubblicate con l'app.
-
-| File | Nota |
-| --- | --- |
-| `tablecloth-texture-psd.gif` | ha la scritta psdgraphics.com, sostituita da `tovaglia.svg` |
-| `tovaglia-pattern.jpeg` | origine da indicare |
-| `Sfondo_TT_sottengopp.png`, `background_tombola_image.png`, `tymbola_background_light.png` | versioni precedenti dello sfondo |
-
-La foto Depositphotos con filigrana è stata eliminata, ma resta nella cronologia di git.
+Le immagini non utilizzate e la foto Depositphotos con filigrana sono state eliminate, ma restano nella cronologia di git.
 
 ## Font
 
 | Font | Licenza |
 | --- | --- |
 | Rubik Maps | SIL Open Font License 1.1 |
+| Rubik (solo cifre, nell'app "Rubik Numbers") | SIL Open Font License 1.1 |
 | Sansita | SIL Open Font License 1.1 |
+
+I file in `src/assets/fonts` contengono solo i caratteri usati. Per scrivere in Rubik Maps una lettera nuova, per esempio di un'altra lingua, il font va rigenerato.
 
 ## Librerie
 

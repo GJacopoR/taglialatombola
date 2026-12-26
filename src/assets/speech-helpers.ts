@@ -29,7 +29,12 @@ export const loadVoices = (): void => {
 };
 
 export const stopSpeaking = (): void => {
-  isSpeechAvailable() && window.speechSynthesis.cancel();
+  if (!isSpeechAvailable()) return;
+
+  const { pending, speaking } = window.speechSynthesis;
+
+  // on Android an useless cancel can silence the call that comes right after
+  (pending || speaking) && window.speechSynthesis.cancel();
 };
 
 // What is being said gets interrupted, otherwise the calls would queue up and stay behind the game

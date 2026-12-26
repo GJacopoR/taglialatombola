@@ -6,7 +6,7 @@
 
   "lang": "it-IT",
 
-  "orientation": "portrait",
+  "orientation": "any",
   "id": "/taglialatombola/",
   "start_url": "/taglialatombola/",
   "scope": "/taglialatombola/",
@@ -33,13 +33,25 @@
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
+    },
+    {
+      "src": "assets/Taglialatombola_logo_maskable.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ],
   "screenshots": [
     {
-      "src": "assets/screenshots/home_screenshot_pc.png",
-      "type": "image/png",
+      "src": "assets/screenshots/home_screenshot_pc.jpg",
+      "type": "image/jpeg",
       "sizes": "2560x1426",
+      "form_factor": "wide"
+    },
+    {
+      "src": "assets/screenshots/tv_view_screenshot.jpg",
+      "type": "image/jpeg",
+      "sizes": "1920x1080",
       "form_factor": "wide"
     },
     {
