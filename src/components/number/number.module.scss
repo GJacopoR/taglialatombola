@@ -33,11 +33,12 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: calc(var(--circle-size) - 6px);
-    height: calc(var(--circle-size) - 6px);
+    // in the low boxes it gets wider than high, to go around the number and not over it
+    width: min(calc(var(--box-width) - 4px), max(calc(var(--circle-size) - 6px), calc(1.3em + var(--circle-size) * 0.25)));
+    height: max(calc(var(--circle-size) - 6px), calc(var(--circle-size) * 0.86));
     transform: translate(-50%, -50%);
     box-sizing: border-box;
     background-color: bisque;
-    border: solid max(2px, calc(var(--circle-size) * 0.07)) red;
+    border: solid max(1.5px, calc(var(--circle-size) * 0.07)) red;
     border-radius: 50%;
 }

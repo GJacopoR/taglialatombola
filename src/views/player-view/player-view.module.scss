@@ -70,9 +70,8 @@
             // on phones the cards take part of the page margin, to have larger boxes
             width: calc(100% + 3rem);
             margin: 0 -1.5rem;
-            // on small phones with many cards only these scroll, the other elements stay in place
-            overflow-x: hidden;
-            overflow-y: auto;
+            // the cards always fit in here, all together
+            overflow: hidden;
         }
 
         .cards{
@@ -143,6 +142,11 @@
                 width: 2rem;
                 margin-left: 1px;
             }
+        }
+
+        // the larger buttons end lower, so the cards start under them
+        .bodyContainer {
+            margin-top: 1.25rem;
         }
     }
 }

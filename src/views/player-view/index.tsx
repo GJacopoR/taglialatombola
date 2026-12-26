@@ -5,7 +5,7 @@ import * as modal from "../../slice/modal-slice";
 import { useEffect } from "react";
 import { NavigateFunction, useNavigate } from "react-router-dom";
 import type { FireworksOptions } from "@fireworks-js/react";
-import { CARDS_GAP, getCardsLayout } from "../../assets/cards-layout";
+import { getCardsLayout } from "../../assets/cards-layout";
 import { isMotionReduced } from "../../assets/motion";
 import { useElementSize } from "../../assets/useElementSize";
 
@@ -78,7 +78,7 @@ function PlayerView() {
     "--box-width": `${layout.boxWidth}px`,
     "--circle-size": `${Math.min(layout.boxHeight, layout.boxWidth)}px`,
     "--number-size": `${layout.fontSize}px`,
-    gap: CARDS_GAP,
+    gap: layout.gap,
     gridTemplateColumns: `repeat(${layout.columns}, max-content)`,
   } as React.CSSProperties;
 
