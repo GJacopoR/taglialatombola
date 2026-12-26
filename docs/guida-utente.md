@@ -50,6 +50,8 @@ Per controllare un'altra cartella basta scrivere il codice nuovo. Mentre la fine
 
 ## Domande frequenti
 
+**Che cos'è la decina?** È la doppia cinquina: due righe complete della stessa cartella, una subito sotto l'altra. Se sono la prima e la terza non vale. Viene dopo la cinquina e prima della tombola; se non la giocate, basta non assegnarla.
+
 **Ho chiuso l'app per sbaglio, ho perso la partita?** No, riapritela e scegliete "Vai alla partita".
 
 **I numeri sono piccoli.** Ruotate il telefono: con poche cartelle diventano molto più grandi.

@@ -77,6 +77,7 @@ export const enLanguage = {
             terno: "Terno",
             quaterna: "Quaterna",
             cinquina: "Cinquina",
+            decina: "Decina",
             tombola: "Tombola"
         },
         no: "No",

@@ -28,7 +28,10 @@ Codice: `src/slice/caller-slice.ts`.
 | Terno | 3 sulla stessa riga |
 | Quaterna | 4 sulla stessa riga |
 | Cinquina | 5 sulla stessa riga |
+| Decina, o doppia cinquina | 10: due righe complete della stessa cartella, una subito sotto l'altra |
 | Tombola | tutti i 15 della cartella |
+
+Per la decina valgono la prima riga con la seconda, o la seconda con la terza. Prima e terza da sole restano cinquina.
 
 Il giocatore vede il premio migliore tra le sue cartelle. L'app non sa se quel premio è già stato vinto da altri: lo segna il tenitore.
 
