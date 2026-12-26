@@ -29,7 +29,16 @@ export const enLanguage = {
         repeatButton: "Repeat",
         previousNumbers: "Previous numbers",
         smorfiaMode: "Smorfia Mode",
-        tvMode: "TV mode"
+        tvMode: "TV mode",
+        verifyModal: {
+            assignButton: "Assign {{PRIZE}}",
+            assignedMessage: "{{PRIZE}} is already assigned.",
+            message: "Check a card",
+            noPrizeMessage: "No prize yet",
+            prizeMessage: "{{PRIZE}} confirmed!",
+            submessage: "Write the code of the card. It's optional: prizes can be assigned without it too.",
+            wrongMessage: "Wrong code, check the digits again."
+        }
     },
     constructorView: {
         addButton: "Add card",
@@ -48,6 +57,8 @@ export const enLanguage = {
     },
     playerView: {
         cardPrizeMessage: "Card {{CARD}}: {{PRIZE}}!",
+        codeButton: "Show the code",
+        codeMessage: "Code {{CODE}}",
         prizeMessage: "You got {{PRIZE}}!",
         saveButton: "Save cards",
         saveModal: {

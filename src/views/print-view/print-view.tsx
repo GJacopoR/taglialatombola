@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
-import panariello from "../../assets/images/panariello.webp";
+import panariello from "../../assets/images/panariello-560.webp";
 import PageTransition from "../../assets/page-transition";
 import BackButton from "../../components/back-button";
 import Button from "../../components/button";
-import { PlayerNumber } from "../../slice/player-slice";
+import type { CodedCards } from "../../assets/card-codes";
 import classes from "./print-view.module.scss";
 
 interface PrintViewProps {
@@ -13,7 +13,7 @@ interface PrintViewProps {
   onChangeClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onPrintClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onSheetsNumberChange: (sheetsNumber: number) => void;
-  sheets: PlayerNumber[][][][];
+  sheets: CodedCards[];
   sheetsNumber: number;
   sheetsNumberOptions: number[];
 }
@@ -71,7 +71,7 @@ function PrintView({
           <p className={classes.help}>{t("printView.submessage")}</p>
         </section>
 
-        {sheets.map((cards, i) => (
+        {sheets.map(({ cards, codes }, i) => (
           <article
             className={`${classes.sheet} ${
               cardsPerSheet < cardsPerSheetOptions[0] && classes.largeCardsSheet
@@ -87,15 +87,19 @@ function PrintView({
 
               {cards.map((card, j) => (
                 <section className={classes.card} key={j + "_printed_card"}>
-                  {card.map((row, k) => (
-                    <div className={classes.cardRow} key={k + "_printed_row"}>
-                      {row.map(({ column, value }) => (
-                        <span className={classes.box} key={column + "_printed_box"}>
-                          {value || ""}
-                        </span>
-                      ))}
-                    </div>
-                  ))}
+                  <div className={classes.numbers}>
+                    {card.map((row, k) => (
+                      <div className={classes.cardRow} key={k + "_printed_row"}>
+                        {row.map(({ column, value }) => (
+                          <span className={classes.box} key={column + "_printed_box"}>
+                            {value || ""}
+                          </span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+
+                  <span className={classes.code}>{codes[j]}</span>
                 </section>
               ))}
             </div>

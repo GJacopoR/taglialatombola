@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import BackButton from "../../components/back-button";
 import Button from "../../components/button";
 import CallerCard from "../../components/caller-card";
+import Panariello from "../../components/panariello";
 import PrizesList from "../../components/prizes-list";
 import SliderButton from "../../components/slider-button";
 import { TombolaNumber } from "../../slice/caller-slice";
@@ -46,17 +47,21 @@ function TvView({
   return (
     <main className={`${classes.tvContainer} ${isIdle && classes.idle}`}>
       <section className={classes.numberSection}>
-        {/* a new key at every number makes the animation start again */}
-        <motion.article
-          animate={{ scale: 1 }}
-          aria-label={t("callerView.lastNumber")}
-          className={classes.lastNumber}
-          initial={{ scale: 0.6 }}
-          key={lastTombolaNumber?.number}
-          transition={{ bounce: 0.5, duration: 0.6, type: "spring" }}
-        >
-          {lastTombolaNumber?.number}
-        </motion.article>
+        <div className={classes.panarielloContainer}>
+          {/* a new key at every number makes the animation start again */}
+          <motion.article
+            animate={{ scale: 1 }}
+            aria-label={t("callerView.lastNumber")}
+            className={classes.lastNumber}
+            initial={{ scale: 0.6 }}
+            key={lastTombolaNumber?.number}
+            transition={{ bounce: 0.5, duration: 0.6, type: "spring" }}
+          >
+            {lastTombolaNumber?.number}
+          </motion.article>
+
+          <Panariello className={classes.panariello} />
+        </div>
 
         <p className={classes.meaning}>
           {lastTombolaNumber && lastMeaning && (

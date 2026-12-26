@@ -4,21 +4,36 @@ import { BestPrize } from "../../assets/prizes";
 
 interface PrizeMessageProps {
   bestPrize?: BestPrize;
+  code?: string;
+  isCodeShown: boolean;
   isSingleCard: boolean;
+  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-function PrizeMessage({ bestPrize, isSingleCard }: PrizeMessageProps) {
+function PrizeMessage({ bestPrize, code, isCodeShown, isSingleCard, onClick }: PrizeMessageProps) {
   const { t } = useTranslation();
+
+  const message: string = bestPrize
+    ? t(isSingleCard ? "playerView.prizeMessage" : "playerView.cardPrizeMessage", {
+        CARD: bestPrize.card + 1,
+        PRIZE: t(`commons.prizes.${bestPrize.prize}`),
+      })
+    : "";
 
   return (
     <div className={classes.prizeMessageContainer} role="status">
-      {bestPrize && (
-        <p className={classes.prizeMessage}>
-          {t(isSingleCard ? "playerView.prizeMessage" : "playerView.cardPrizeMessage", {
-            CARD: bestPrize.card + 1,
-            PRIZE: t(`commons.prizes.${bestPrize.prize}`),
-          })}
-        </p>
+      {bestPrize && !code && <p className={classes.prizeMessage}>{message}</p>}
+
+      {bestPrize && code && (
+        <button className={classes.prizeMessage} onClick={onClick}>
+          {isCodeShown ? t("playerView.codeMessage", { CODE: code }) : message}
+          {!isCodeShown && (
+            <span className={classes.codeHint}>
+              <span aria-hidden="true">#</span>
+              <span className="visuallyHidden">{t("playerView.codeButton")}</span>
+            </span>
+          )}
+        </button>
       )}
     </div>
   );

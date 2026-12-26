@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
-import { createCards } from '../assets/card-generator'
+import { CodedCards, createCards } from '../assets/card-codes'
 
 export interface PlayerNumber {
     checked: boolean,
@@ -17,12 +17,14 @@ export interface WinnerMode {
 }
 
 export interface PlayerSlice {
+    cardsCodes: string[]
     cardsStructure: PlayerNumber[][][]
     isPlayerGameOngoing: boolean,
     winnerMode: WinnerMode
 }
 
 const initialState: PlayerSlice = {
+    cardsCodes: [],
     cardsStructure: [[[]]],
     isPlayerGameOngoing: false,
     winnerMode: { isWinnerMode: false }
@@ -33,12 +35,16 @@ export const playerSlice = createSlice({
     initialState,
     reducers: {
         setRandomNumbers: (state, action: PayloadAction<number>) => {
-            state.cardsStructure = createCards(action.payload)
+            const { cards, codes } = createCards(action.payload)
+
+            state.cardsCodes = codes
+            state.cardsStructure = cards
             state.isPlayerGameOngoing = true
         },
 
-        setSavedNumbers: (state, action: PayloadAction<PlayerNumber[][][]>) => {
-            state.cardsStructure = action.payload
+        setSavedNumbers: (state, action: PayloadAction<CodedCards>) => {
+            state.cardsCodes = action.payload.codes
+            state.cardsStructure = action.payload.cards
             state.isPlayerGameOngoing = true
         },
 
@@ -83,6 +89,7 @@ export const playerSlice = createSlice({
         },
 
         setEndGame: (state) => {
+            state.cardsCodes = []
             state.cardsStructure = [[[]]]
             state.isPlayerGameOngoing = false
             state.winnerMode = { isWinnerMode: false }
@@ -95,6 +102,8 @@ export const playerSlice = createSlice({
 })
 
 export const { setRandomNumbers, setSavedNumbers, setNumberStateChecked, setNumberStateUnchecked, resetCardsStates, setEndGame, setIsTombola } = playerSlice.actions
+
+export const selectCardsCodes = (state: RootState) => state.player.cardsCodes;
 
 export const selectCardsStructure = (state: RootState) => state.player.cardsStructure;
 

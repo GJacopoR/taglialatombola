@@ -65,10 +65,23 @@ describe("saved games", () => {
 });
 
 describe("saved cards", () => {
-  it("are the same after loading them", () => {
-    const { cardsStructure } = player(undefined, setRandomNumbers(3));
-    saveCards(cardsStructure);
+  const { cardsCodes: codes, cardsStructure: cards } = player(undefined, setRandomNumbers(3));
 
-    expect(loadCards()).toEqual(cardsStructure);
+  it("are the same after loading them", () => {
+    saveCards({ cards, codes });
+
+    expect(loadCards()).toEqual({ cards, codes });
+  });
+
+  it("can still be loaded when they were saved without codes", () => {
+    storage.set(STORAGE_KEYS.cards, JSON.stringify(cards));
+
+    expect(loadCards()).toEqual({ cards, codes: ["", "", ""] });
+  });
+
+  it("lose the codes that belong to other cards", () => {
+    saveCards({ cards, codes: [codes[1], codes[1], "00000-00"] });
+
+    expect(loadCards()?.codes).toEqual(["", codes[1], ""]);
   });
 });

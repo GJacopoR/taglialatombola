@@ -1,5 +1,6 @@
 import type { CallerSlice, SavedCaller } from "../slice/caller-slice";
-import type { PlayerNumber, PlayerSlice } from "../slice/player-slice";
+import type { PlayerSlice } from "../slice/player-slice";
+import { CodedCards, getValidCodes } from "./card-codes";
 import { areCardsValid } from "./card-generator";
 import { Prize, PRIZES } from "./prizes";
 import { numbers } from "./smorfia.json";
@@ -39,10 +40,15 @@ export const loadCaller = (): SavedCaller | undefined => {
   };
 };
 
-export const savePlayer = ({ cardsStructure, isPlayerGameOngoing, winnerMode }: PlayerSlice): void =>
+export const savePlayer = ({
+  cardsCodes,
+  cardsStructure,
+  isPlayerGameOngoing,
+  winnerMode,
+}: PlayerSlice): void =>
   setStoredValue(
     STORAGE_KEYS.player,
-    isPlayerGameOngoing ? { cardsStructure, isPlayerGameOngoing, winnerMode } : null
+    isPlayerGameOngoing ? { cardsCodes, cardsStructure, isPlayerGameOngoing, winnerMode } : null
   );
 
 export const loadPlayer = (): PlayerSlice | undefined => {
@@ -51,6 +57,7 @@ export const loadPlayer = (): PlayerSlice | undefined => {
   if (!isObject(saved) || !areCardsValid(saved.cardsStructure)) return undefined;
 
   return {
+    cardsCodes: getValidCodes(saved.cardsStructure, saved.cardsCodes),
     cardsStructure: saved.cardsStructure,
     isPlayerGameOngoing: true,
     winnerMode:
@@ -60,11 +67,15 @@ export const loadPlayer = (): PlayerSlice | undefined => {
   };
 };
 
-export const saveCards = (cards: PlayerNumber[][][]): void =>
-  setStoredValue(STORAGE_KEYS.cards, cards);
+export const saveCards = (codedCards: CodedCards): void =>
+  setStoredValue(STORAGE_KEYS.cards, codedCards);
 
-export const loadCards = (): PlayerNumber[][][] | undefined => {
-  const cards: unknown = getStoredValue(STORAGE_KEYS.cards);
+export const loadCards = (): CodedCards | undefined => {
+  const saved: unknown = getStoredValue(STORAGE_KEYS.cards);
 
-  return areCardsValid(cards) ? cards : undefined;
+  // before the codes only the cards were saved
+  const cards: unknown = isObject(saved) && "cards" in saved ? saved.cards : saved;
+  const codes: unknown = isObject(saved) && "codes" in saved ? saved.codes : undefined;
+
+  return areCardsValid(cards) ? { cards, codes: getValidCodes(cards, codes) } : undefined;
 };

@@ -1,0 +1,7 @@
+.panariello{
+    // it's shaken from the bottom, as if it was held in a hand
+    transform-origin: 50% 90%;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+}

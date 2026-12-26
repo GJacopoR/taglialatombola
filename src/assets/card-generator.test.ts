@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import type { PlayerNumber } from "../slice/player-slice";
 import {
   areCardsValid,
-  createCards,
   getColumn,
   NUMBERS_PER_CARD,
   NUMBERS_PER_ROW,
 } from "./card-generator";
+import { createCards as createCodedCards } from "./card-codes";
+
+const createCards = (cardsNumber: number) => createCodedCards(cardsNumber).cards;
 
 const GAMES = 2000;
 

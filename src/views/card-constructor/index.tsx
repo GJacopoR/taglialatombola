@@ -64,7 +64,10 @@ function CardConstructor() {
   };
 
   const handlePlay = (): void => {
-    dispatch(player.setSavedNumbers(isCurrentCardValid ? [...cards, currentCard] : cards));
+    const chosenCards = isCurrentCardValid ? [...cards, currentCard] : cards;
+
+    // these numbers come from the player, so there is no code that can create them again
+    dispatch(player.setSavedNumbers({ cards: chosenCards, codes: chosenCards.map(() => "") }));
     navigate("/player", { replace: true });
   };
 

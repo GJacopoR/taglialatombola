@@ -15,7 +15,8 @@ export const useModalAccessibility = (
     if (!isModalOpen) return;
 
     const previousElement = document.activeElement as HTMLElement | null;
-    modalRef.current?.focus();
+    const firstField = modalRef.current?.querySelector<HTMLElement>("input");
+    (firstField || modalRef.current)?.focus();
 
     const handleKeyDown = (e: KeyboardEvent): void => {
       if (e.key === "Escape") return onCloseRef.current();

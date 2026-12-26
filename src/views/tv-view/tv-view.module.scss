@@ -26,6 +26,17 @@
         justify-content: center;
         min-width: 0;
 
+        .panarielloContainer{
+            position: relative;
+
+            .panariello{
+                position: absolute;
+                left: -9%;
+                bottom: -5%;
+                width: 38%;
+            }
+        }
+
         .lastNumber{
             box-sizing: border-box;
             display: flex;

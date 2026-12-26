@@ -27,7 +27,16 @@ export const itLanguage = {
         repeatButton: "Ripeti",
         previousNumbers: "Numeri precedenti",
         smorfiaMode: "Smorfia mode",
-        tvMode: "Modalità TV"
+        tvMode: "Modalità TV",
+        verifyModal: {
+            assignButton: "Assegna {{PRIZE}}",
+            assignedMessage: "Premio già assegnato: {{PRIZE}}.",
+            message: "Verifica una cartella",
+            noPrizeMessage: "Nessun premio, per ora",
+            prizeMessage: "Confermato: {{PRIZE}}!",
+            submessage: "Scrivi il codice della cartella. È facoltativo: i premi si possono assegnare anche senza.",
+            wrongMessage: "Codice non valido, ricontrolla le cifre."
+        }
     },
     constructorView: {
         addButton: "Aggiungi cartella",
@@ -46,6 +55,8 @@ export const itLanguage = {
     },
     playerView: {
         cardPrizeMessage: "Cartella {{CARD}}: {{PRIZE}}!",
+        codeButton: "Mostra il codice",
+        codeMessage: "Codice {{CODE}}",
         prizeMessage: "Hai fatto {{PRIZE}}!",
         saveButton: "Salva cartelle",
         saveModal: {

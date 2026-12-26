@@ -39,6 +39,12 @@ Due finestre aperte sullo stesso dispositivo restano allineate: quando una salva
 - `Rubik Numbers` è la versione piena di Rubik Maps, ridotta alle sole cifre. Va usata per ogni numero da leggere al volo.
 - I contorni dei testi usano `--light-glow` e `--brown-glow`: aloni sovrapposti a mano su Safari quasi non si vedono.
 
+## Codice cartella
+
+Una striscia di sei cartelle nasce da un numero: `createStrip` usa un generatore ripetibile (`src/assets/random.ts`) al posto di `Math.random`. Il codice contiene quel numero, quindi la cartella si ricostruisce ovunque, senza archivi né rete.
+
+**Attenzione:** cambiare `createStrip`, `getCardStructure`, `shuffle` o `createRandom` rende inutili i codici già stampati. Un test con una cartella di riferimento avvisa se succede.
+
 ## Voce
 
 La logica della chiamata è in `src/assets/useCaller.tsx`, comune a tenitore e TV. `src/assets/speech-helpers.ts` usa la sintesi vocale del dispositivo. Ogni chiamata interrompe la precedente. Numero e significato sono letti nella lingua scelta, la Smorfia in italiano.

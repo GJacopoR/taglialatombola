@@ -6,10 +6,8 @@ import { useEffect } from "react";
 import { NavigateFunction, useNavigate } from "react-router-dom";
 import type { FireworksOptions } from "@fireworks-js/react";
 import { CARDS_GAP, getCardsLayout } from "../../assets/cards-layout";
+import { isMotionReduced } from "../../assets/motion";
 import { useElementSize } from "../../assets/useElementSize";
-
-// who asked the device for less motion doesn't get the fireworks
-const isMotionReduced: boolean = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const fireworksOptions: FireworksOptions = {
   autoresize: true,
@@ -112,7 +110,7 @@ function PlayerView() {
       cardsStructure={cardsStructure}
       cardsStyle={cardsStyle}
       fireworksOptions={fireworksOptions}
-      isMotionReduced={isMotionReduced}
+      isMotionReduced={isMotionReduced()}
       onRestartClick={handleRestartModalOpen}
       onSaveClick={handleSaveModalOpen}
       setIsTombola={handleSetIsTombola}

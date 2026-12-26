@@ -6,7 +6,11 @@ import * as player from "../../slice/player-slice";
 // milliseconds between two taps to consider them a double one
 const DOUBLE_TAP_DELAY = 350;
 
-function Number({ checked, column, value }: player.PlayerNumber) {
+interface NumberProps extends player.PlayerNumber {
+  isReadOnly?: boolean;
+}
+
+function Number({ checked, column, isReadOnly, value }: NumberProps) {
   const dispatch = useAppDispatch();
   const lastTap = useRef<number>(-DOUBLE_TAP_DELAY);
 
@@ -33,6 +37,7 @@ function Number({ checked, column, value }: player.PlayerNumber) {
       onDoubleClick={handleDoubleClick}
       checked={checked}
       column={column}
+      isReadOnly={isReadOnly}
       value={value}
     />
   );
